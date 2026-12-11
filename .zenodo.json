@@ -1,0 +1,39 @@
+{
+  "title": "Fuglede's conjecture in 𝔽₁₃³, square-root bounds on affine quadrics, and moment degrees over prime fields",
+  "description": "<p>We prove that a nonempty subset of 𝔽<sub>13</sub><sup>3</sup> is spectral if and only if it tiles by translation, giving a self-contained resolution of every intermediate cardinality 13k for 2 ≤ k ≤ 12. At size 39, forcing a two-direction projective pencil reduces the residual degree-six and two-direction degree-seven branches to weighted planar quotient grids across 3 ≤ h ≤ 6, where all 202 degree-six matches (0 at degree seven) yield 41 plane-cap-valid projections, each of height-lift rank 12 (forcing an 18-point affine plane), while the remaining degree-(7, 7) branch closes via planar cap-three orbits and exact incidence-variance bounds. At size 26, successive plane caps 13 → 7 → 6 → 4 via the unique six-direction arc orbit and an exact cap-four histogram bound yield incompatible direction bounds 69 ≤ |D(X)| ≤ 50.</p><p>Over every odd prime field, we prove three general structural theorems in 𝔽<sub>p</sub><sup>3</sup> (and arbitrary dimension): (1) for k ∈ {2, 3, 4} with k &lt; p, every nonzero homogeneous ternary form vanishing on the chord directions of either member of a spectral pair of size kp has degree at least 2k (in particular d<sub>X</sub>, d<sub>Y</sub> ≥ 4, 6, 8, and at p = 17, size 68 satisfies d<sub>X</sub>, d<sub>Y</sub> ≥ 8 analytically); (2) every intermediate-size spectral subset of any affine quadric in 𝔽<sub>p</sub><sup>3</sup> satisfies |S| &lt; 20p<sup>3/2</sup> (excluding every positive limiting density), proved on the secant-at-infinity smooth elliptic quadric z<sup>2</sup> − xy = δ via an 𝔽<sub>p<sup>2</sup></sub> product identity, a PGL<sub>2</sub>(𝔽<sub>p</sub>) involution-pair reflection estimate, weighted plane-section interpolation, and a separate half-density endpoint exclusion for p ≥ 173; and (3) in arbitrary dimension d ≥ 1, a Smith–apolarity Hilbert inequality, exact lifting-kernel duality C<sub>t</sub><sup>X</sup> = K<sub>e−t</sub><sup>X</sup> = (K<sub>t+1</sub><sup>X</sup>)<sup>⊥</sup>, canonical cross-side graded quotient isomorphisms K<sub>i</sub><sup>X</sup>/K<sub>i+1</sub><sup>X</sup> ≃ K<sub>e−i</sub><sup>Y</sup>/K<sub>e−i+1</sub><sup>Y</sup>, a modulo-p group-algebra equivalence, and explicit lower-set and four-dimensional obstructions.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "publication_date": "2026-12-11",
+  "keywords": [
+    "Fuglede conjecture",
+    "spectral sets",
+    "tiling",
+    "finite fields",
+    "affine quadrics",
+    "finite geometry",
+    "polynomial moments",
+    "Smith normal form",
+    "apolarity"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/fuglede-conjecture-in-f13-cubed-and-quadric-bounds/releases/tag/v1.0.0",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "version": "1.0.0",
+  "doi": "10.5281/zenodo.25087464"
+}

@@ -1,0 +1,2681 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Fuglede's conjecture in F13 cubed, square-root bounds on affine quadrics, and moment degrees over prime fields},
+  pdfauthor={Qian Peng and Peiwei Wu}}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setlist[enumerate]{leftmargin=*,itemsep=.3em}
+\setlist[itemize]{leftmargin=*,itemsep=.3em}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Qd}{\mathcal Q_\delta}
+\DeclareMathOperator{\ev}{ev}
+\DeclareMathOperator{\red}{red}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\PGL}{PGL}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\title{Fuglede's conjecture in $\mathbb F_{13}^3$, square-root bounds on affine
+quadrics, and moment degrees over prime fields\\[.35em]
+{\large Smith--apolarity duality for spectral pairs}}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that a nonempty subset of $\F_{13}^3$ is spectral if and only if it tiles by translation.
+The proof treats every intermediate cardinality. At size $39$, a pencil with two
+chord directions reduces the problem to weighted planar grids, whose surviving
+lifts place eighteen points in a plane of capacity thirteen. At size $26$,
+plane sections and a second moment count give incompatible bounds on the number
+of chord directions. Over every odd prime field, a nonzero homogeneous
+form vanishing on the directions of a member of a spectral pair of size
+$kp$ with $2\le k<p$ in dimension three has degree at least $2k$ for $k=2,3,4$. On every affine quadric an intermediate
+spectral set has fewer than $20p^{3/2}$ points. The proof on the elliptic
+quadric combines a product identity over $\F_{p^2}$ with an average over
+projective involutions. In arbitrary dimension we relate the Smith filtration
+of the character matrix to affine Hilbert functions and identify its
+complementary graded pieces on the two members of a spectral pair.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+Let $V$ be a vector space over $\F_p$, let $V^*$ be its dual, and fix a
+primitive $p$th root of unity $\zeta$. A nonempty set $X\subset V$ is
+\emph{spectral} with spectrum $Y\subset V^*$ if the functions
+$x\mapsto\zeta^{y(x)}$, $y\in Y$, form an orthogonal basis of $\C^X$.
+A \emph{tile} is a set $X$ for which addition $X\times T\to V$ is
+bijective for some $T\subset V$. Fuglede introduced the corresponding
+question for Euclidean domains \cite{Fuglede}. Tao used finite
+groups to construct Euclidean counterexamples \cite{Tao}. Over prime
+fields the equivalence holds in the plane \cite{IMP}. In dimension four
+there are spectral sets of size $2p$ at every odd prime
+\cite{Aten,FergusonSothanaphan}, a cardinality which cannot tile.
+
+\begin{theorem}[Fuglede's conjecture over $\F_{13}$ in dimension three]\label{thm:fuglede}
+A nonempty subset of $\F_{13}^3$ tiles by translation if and only if it is
+spectral. Equivalently, there is no spectral pair of size $13k$ in
+$\F_{13}^3$ for $2\le k\le12$.
+\end{theorem}
+
+The equivalence was known in dimension three at $p=2,3$ \cite{Aten},
+at $p=5,7$ \cite{Birklbauer,Fallon}, and has been proved at $p=11$ in a
+preprint of Ferguson and Iosevich \cite{FergusonIosevich}. Several
+techniques we use build on prior work in this line: Fallon, Mayeli, and
+Villano \cite[Lemmas~2--4 and Corollaries~3 and~5]{Fallon} established
+the affine plane and line caps, parallel-layer constraints, and the
+exclusions of sizes $p(p-1)$ and $p(p-2)$; Malikiosis \cite{Malikiosis}
+excluded the strict interval $p^2-(p-1)\sqrt p<|A|<p^2$ (already covering
+$k=10,11,12$ at $p=13$); and Ferguson and Iosevich
+\cite{FergusonIosevich} introduced the reciprocal-derivative pencil
+formula (\cite[Lemma~8.4]{FergusonIosevich}), the all-prime quadratic
+incidence polynomial (\cite[Lemma~8.5]{FergusonIosevich}), the two-layer
+exclusion at $p=11$ (\cite[Lemma~9.1]{FergusonIosevich}), parallel-triple
+factor forcing at $(p,k)=(11,3)$ (\cite[Lemma~10.7]{FergusonIosevich}),
+the degree-six exclusion at $(11,4)$ (\cite[Theorem~11.2]{FergusonIosevich}),
+and a characteristic-two Smith--evaluation comparison
+(\cite[Sections~4.1--4.2]{FergusonIosevich}). Additional context comes
+from weak tiling \cite{Weak} and special-direction bounds
+\cite{KissSomlai,ASW,Wang}. In recent Zenodo preprints, Pullagurla
+reported high-cardinality exclusions ($2r^3\le p^2$ and the $p^{7/4}$
+range) together with a separate computer-assisted exclusion of size $26$
+in $\F_{13}^3$ \cite{Pullagurla}, as well as an exclusion of size $91$,
+structural restrictions at sizes $39$ and $78$, and a Macaulay--apolarity
+catalecticant bound at size $p(p+1)/2$ when moments vanish through degree
+$p-3$ \cite{PullagurlaTwo}; Wu and Peng \cite{WuPeng} established the
+linear-fraction gap $p-k>5p/21$, excluded all affine quadrics outside the
+secant-at-infinity elliptic surface, and reduced $\F_{13}^3$ to sizes $39$
+and $52$. All four theorems proved in the present paper are completely
+self-contained and logically independent of \cite{Pullagurla,PullagurlaTwo,WuPeng}.
+
+Write $D(X)\subset\PP(V)$ for the directions of the nonzero differences
+of $X$. If $|X|=kp$, let $d_X$ be the first positive degree $j$ for which
+$P_{X,j}(u)=\sum_{x\in X}u(x)^j$ is a nonzero polynomial over $\F_p$.
+In dimension three such a degree exists below $p-1$ for an intermediate
+spectral pair (Lemma~\ref{lem:momentdegree}). The following theorem applies
+also to forms which do not arise as moments.
+
+\begin{theorem}[Degree of a form containing the chord directions]\label{thm:degree}
+Let $p$ be an odd prime, $k\in\{2,3,4\}$, $k<p$, and let $(X,Y)$ be a
+spectral pair of size $kp$ in dimension three. Every nonzero homogeneous
+ternary form over $\F_p$ vanishing on $D(X)$ or on $D(Y)$ has degree at
+least $2k$. In particular $d_X,d_Y\ge2k$.
+\end{theorem}
+
+The improvement from $k+1$ to $2k$ generalizes the $(p,k)=(11,3)$
+parallel-triple argument and $(11,4)$ degree-six bound of
+\cite[Lemma~10.7 and Theorem~11.2]{FergusonIosevich} to every odd prime
+$p>k$ and to degree seven at $k=4$. Two $k$-point lines in the same
+direction force a whole linear factor of a putative form of degree below
+$2k$, while the remaining configurations are limited by the multiset
+special-direction bound in a projective pencil. The only finite searches
+in this theorem are univariate residue sums at degree ceiling seven for
+$k=4$ at $p=19,23,29,31$.
+
+\begin{theorem}[Spectral sets on affine quadrics]\label{thm:quadric}
+Let $p$ be an odd prime. If a spectral set $S\subset\F_p^3$ of size
+$kp$, $2\le k<p$, lies in the zero set of a nonzero affine polynomial
+of degree at most two, then
+\[
+                          |S|<20p^{3/2}.
+\]
+In particular $|S|/p^2\to0$ along any such family with $p\to\infty$.
+\end{theorem}
+
+The remaining smooth elliptic surface has $p(p-1)$ affine points.
+Its equation constrains each difference of two frequencies to split as
+a binary quadratic. Taking a product over the spatial set imposes a
+relation on the two linear factors of every such difference. Reflections
+of the spatial set then give enough moment equations on its spectrum to
+contradict interpolation on parallel planes.
+
+Our fourth result concerns the entire Fourier matrix of a pair. For a
+set $S$ write $V_t(S)$ for polynomial evaluations through total degree
+$t$, $H_S(t)=\dim V_t(S)$, $I_t(S)$ for the kernel of evaluation, and
+$\Delta_r(S)=H_S(r)-H_S(r-1)$, with $H_S(-1)=0$. In the space $P_r$ of
+degree-$r$ forms, let $J_r(S)$ be the degree-$r$ parts of $I_r(S)$.
+Let $W_r(S)$ be its annihilator in the opposite variables for the
+factorial pairing $D_r(x^\alpha,y^\beta)=\alpha!\one_{\alpha=\beta}$.
+Here $\alpha!=\prod\alpha_i!$. Let $H=(\zeta^{y(x)})_{y,x}$,
+$R=\Z_p[\zeta]$ with $\Z_p$ the $p$-adic integers, $\pi=1-\zeta$,
+and $e=p-1$. Let $h_j$ be the
+multiplicity of $\pi^j$ in the Smith form over $R$.
+Reduction modulo $\pi$ defines two spaces of point values,
+\[
+ K_i^X=\red\{v\in R^X:Hv\in\pi^iR^Y\},\qquad
+ C_t^X=\red\big((\pi^{-t}H^*R^Y)\cap R^X\big).
+\]
+Use $H^*$ in place of $H$ to define the spaces on $Y$.
+
+\begin{theorem}[Smith--apolarity and divided Fourier maps]\label{thm:smith}
+Let $(X,Y)$ be a spectral pair of size $N=kp$, $2\le k<p$, over an odd
+prime field in any dimension $d\ge1$. Put $c_t=\sum_{j=0}^t h_j$.
+For $0\le t\le p-2$ one has
+\begin{align*}
+ c_t&\ge \dim\ev_X\Big(\bigoplus_{r=0}^t W_r(Y)\Big)
+ \ge \sum_{r=0}^t\rank\big(D_r|_{W_r(X)\times W_r(Y)}\big)\\
+ &\ge \sum_{r=0}^t\max\{0,\Delta_r(X)+\Delta_r(Y)-\dim P_r\}.
+\end{align*}
+In dimension three this implies
+$\dim I_t(X)+\dim I_t(Y)\ge\binom{t+3}{3}-\lfloor N/2\rfloor$
+for $0\le t\le(p-3)/2$. The flags satisfy
+\[
+\begin{aligned}
+ C_t^X&=K_{e-t}^X=(K_{t+1}^X)^\perp &&(0\le t\le e),\\
+ \ev_X\Big(\bigoplus_{r=0}^t W_r(Y)\Big)&\subseteq C_t^X\subseteq V_t(X)
+ &&(0\le t<e).
+\end{aligned}
+\]
+For the chosen uniformizer there are canonical isomorphisms
+\begin{align*}
+ K_i^X/K_{i+1}^X&\simeq K_{e-i}^Y/K_{e-i+1}^Y &&(0\le i\le e),\\
+ C_t^X/C_{t-1}^X&\simeq C_{e-t}^Y/C_{e-t-1}^Y &&(0\le t\le e),
+\end{align*}
+where $C_{-1}=K_{e+1}=0$. Finally, for any such equal-sized sets,
+put $M_{yx}=T^{y(x)}$ in $\F_p[T]/(T^p-1)$ and use $T^*=T^{-1}$
+with transposition on matrices. Reducing the classical integral
+generalized-Hadamard identity modulo $p$ gives an exact equivalence:
+\[
+ (X,Y)\text{ is spectral}\quad\Longleftrightarrow\quad
+ MM^*=k(T-1)^{p-1}(\mathbf J-I),
+\]
+where $\mathbf J$ is the all-ones matrix.
+\end{theorem}
+
+Section~\ref{sec:degree} proves Theorem~\ref{thm:degree} before its use at
+$13$. Sections~\ref{sec:large}--\ref{sec:26} prove Theorem~\ref{thm:fuglede}.
+Sections~\ref{sec:classification} and~\ref{sec:elliptic} prove
+Theorem~\ref{thm:quadric}. Section~\ref{sec:smith} proves
+Theorem~\ref{thm:smith} and gives two examples delimiting its numerical
+consequences. The finite calculations are specified at the point of use
+and indexed in Section~\ref{sec:repro}.
+
+\section{Fourier zeros, plane sections, and moments}\label{sec:geometry}
+
+Throughout the three-dimensional arguments a point of $\PP(V)$ or
+$\PP(V^*)$ is a one-dimensional subspace. We write $K_v$ for the
+projective line of directions in the opposite space annihilating $v$.
+Scalar representatives may be chosen independently. Affine changes of
+coordinates on one member act on the other by the inverse transpose of
+the linear part. Translations only introduce row or column phases.
+
+\subsection{The cardinality reduction}
+
+Write $n_{S,u}(t)=|\{x\in S:u(x)=t\}|$ and denote the least
+nonnegative representative of $a\in\F_p$ by $[a]_p$. The polynomial
+$\Phi_p(T)=1+\cdots+T^{p-1}$ is irreducible over $\mathbb Q$ by
+Eisenstein applied to $\Phi_p(1+T)$. Thus
+$\widehat{\one_S}(u)=\sum_t n_{S,u}(t)\zeta^t$ vanishes precisely when
+all $p$ counts agree. This property depends only on $[u]$. Denote the
+set of such \emph{balanced} normals by $Z_S$ and its complement by $B_S$.
+Since $HH^*=NI$ implies $H^*H=NI$, spectrality gives
+\begin{equation}\label{eq:zeros}
+                       D(Y)\subseteq Z_X,\qquad D(X)\subseteq Z_Y .
+\end{equation}
+
+Here is the boundary argument of \cite{Aten}. A tiling gives
+$|X||T|=p^3$ and $\widehat{\one_X}(u)\widehat{\one_T}(u)=0$ for every
+$u\ne0$, by taking the Fourier transform of the representation count.
+A singleton and $V$ have spectra of their own sizes. For $|X|=p$,
+Fourier inversion gives a nonzero coefficient of the nonconstant
+$\one_T$ at a nonzero $u$. All nonzero multiples of $u$ are zeros of
+$\widehat{\one_X}$, so $\langle u\rangle$ is a spectrum. If $|X|=p^2$,
+choose a nonzero difference $v$ of $T$. Every $0\ne u\in v^\perp$
+repeats a value on the $p$ points of $T$, so its Fourier coefficient
+there is nonzero. Hence $v^\perp$ is a spectrum for $X$. Fourier
+inversion here follows by summing a character over each coordinate,
+using $\sum_t\zeta^{ct}=p\one_{c=0}$.
+
+Conversely, a spectral set with at least two points has a Fourier zero,
+so its size is a multiple of $p$. If $|X|>p^2$, every direction of $V$
+is a chord direction, since it has only $p^2$ parallel affine lines.
+By \eqref{eq:zeros} and Fourier inversion $\one_Y$ is constant, giving
+$X=V$. If $|X|=p^2$, the same argument gives a missing direction. The
+$p^2$ parallel lines each contain one point, and $X$ tiles by the
+linear line in that direction. At $|X|=p$, any nonzero difference of
+$Y$ makes $X$ a transversal to a family of parallel planes, so their
+direction plane tiles with $X$. This proves both boundary implications.
+
+\subsection{Incidence identities}
+
+Set $N=kp$, $2\le k<p$, $g=p-k$, $h=\min(k,g)$,
+$Q=p^2+p+1$, $M=Ng$, $T=N(p^2-k)$, and $P=N(N-1)$.
+A projective line $K$ of normals corresponds to a two-dimensional
+quotient. If $m(z)$ is the projected multiplicity at $z$ and $L_u$ is
+a representative functional for $u\in K$, then, with integer counts,
+\begin{equation}\label{eq:pencil}
+                \sum_{u\in K} n_{S,u}(L_u(z))=N+p\,m(z).
+\end{equation}
+Every other projected point is counted once. An entirely balanced pencil
+would give $pm(z)=k$. Thus $B_S$ meets every projective line.
+So does $D(S)$, by pigeonholing the $N>p$ points into the $p$ parallel
+planes of any orientation. In particular $Z_S$ meets every line, by
+\eqref{eq:zeros}. These are blocking sets in the terminology of finite
+geometry \cite{Blokhuis}. A plane containing more than $p$ points
+determines every direction in its orientation, contrary to the
+opposite pencil bound. A line containing $a$ points lies in one balanced
+plane of size $k$, and its $p+1$ planes have total size $N+pa\le k+p^2$.
+Thus the plane cap is $p$, the line cap is $h$, and $h\ge2$ (recovering
+the caps of \cite[Lemmas~2--4]{Fallon}).
+
+Let $C_S(v)$ count \emph{ordered} distinct pairs in direction $v$ and
+let $e_S(u)=\sum_t(n_{S,u}(t)-k)^2$. Write $V_S=\sum_u e_S(u)^2$
+when a scalar variance bound is needed, and $b_S=|B_S|$. Let $f_S$ count the \emph{full normals}, those with all counts in
+$\{0,p\}$. The ordered-pair count underlying the plane-energy
+identity of Ferguson and Iosevich \cite{FergusonIosevich} gives
+\begin{equation}\label{eq:energy}
+ \sum_v C_S(v)=P,\qquad \sum_u e_S(u)=T,\qquad
+ \sum_{u\in K_v}e_S(u)=M+pC_S(v).
+\end{equation}
+Indeed $e_S(u)=N-pk^2+\sum_{v\in K_u}C_S(v)$. Each direction lies on
+$p+1$ lines, and two distinct directions have one common annihilating
+normal. Also $n_t^2\le pn_t$ gives $0\le e_S\le M$, with upper equality
+precisely at the full normals. For $v\in B_Y$, projection of $X$ along
+$v$ is injective, and the last sum in \eqref{eq:energy} is $M$.
+
+The incidence matrix has column inner products $p+1$ on the diagonal
+and $1$ elsewhere. Thus $\sum_v(M+pC_S(v))^2=pV_S+T^2$.
+Subtract squared means and apply Cauchy--Schwarz on the support of $C_S$.
+This gives, for any $V\ge V_S$,
+\begin{equation}\label{eq:variance}
+               |D(S)|\ge\frac{pQP^2}{pP^2+QV-T^2}.
+\end{equation}
+In particular $V=MT$ is admissible. A second count, obtained by summing
+the pencil identity for $Y$ over $B_X$, is
+\begin{equation}\label{eq:weighted}
+ b_X=\sum_{u\in B_Y}w_Y(u)r_X(u),\qquad
+ w_Y=e_Y/M,\quad r_X(u)=|B_X\cap K_u|,\quad
+ W=\sum w_Y=(p^2-k)/g .
+\end{equation}
+For $c\notin X$ the corresponding exterior-point count is
+\begin{equation}\label{eq:ray}
+                   \sum_{x\in X}e_Y([x-c])=N(N-k).
+\end{equation}
+Each ordered distinct pair of $Y$ has exactly $k$ perpendicular
+incidences with $X-c$. Counting first by $x$ gives
+$\sum_{x\in X}(N(k-1)+e_Y([x-c]))$, proving the identity.
+Every term of positive energy comes from a line through $c$ containing
+exactly one point of $X$, by \eqref{eq:zeros}.
+
+\begin{lemma}[First moment degree]\label{lem:momentdegree}
+For either member $S$ there is a least $d=d_S$ with $P_{S,d}\ne0$, and
+\[
+ 3\le d\le p-1-\left\lceil\frac{p}{2h+1}\right\rceil,\qquad
+ |Z_S|\le pd.
+\]
+Every polynomial of total degree less than $d$ has sum zero on $S$
+in $\F_p$. The reduced polynomial representing $n_{S,u}$ modulo $p$
+has degree at most $p-1-d$, with equality at $P_{S,d}(u)\ne0$.
+\end{lemma}
+\begin{proof}
+Suppose every normal were balanced or full. Reducing \eqref{eq:pencil}
+gives $k|K\cap Z_S|=0\bmod p$ on every line. Since both $Z_S$ and
+$B_S$ meet $K$, exactly one of its points belongs to $B_S$. Two points
+of $B_S$ now give a contradiction on their joining line, while a single
+point cannot meet all lines. There is therefore a nonconstant residue
+profile. For the reduced polynomial $n(t)=\sum_{i=0}^{p-1}a_it^i$,
+the field power sums give $a_{p-1}=0$ and
+\begin{equation}\label{eq:coeff}
+                   P_{S,j}(u)=-a_{p-1-j}\qquad(1\le j\le p-2).
+\end{equation}
+A nonzero constant residue forces a balanced profile by the plane cap.
+A zero residue gives a full normal. Formula \eqref{eq:coeff} proves
+existence and the assertion on degrees. Through degree $p-2$ all
+multinomial coefficients are units, giving the mixed moment assertion,
+including $\sum_S1=N=0$ in the field.
+
+Translate the partner to contain $0$. It spans the ambient space by
+the plane cap. A linear form vanishing on its differences vanishes on
+this span. For a quadratic vanishing there, polarization on two
+points and their difference makes its bilinear form zero on the
+span. Thus $d\ge3$. Choose $u$ where the degree-$d$ form is nonzero,
+possible by successive univariate interpolation. If $j=p-1-d$, each
+residue of $n$ occurs at most $j$ times. In increasing order the entries
+of either list $(n_t)$, $(p-n_t)$, starting at index $0$, are at least
+$\lfloor i/j\rfloor$. On writing $p=aj+b$, $0\le b<j$, this gives
+$ph\ge j\binom a2+ab\ge(p^2/j-p)/2$, proving the upper bound.
+
+A nonzero homogeneous form of degree $d<p$ has at most $pd+1$ projective
+zeros. With a rational line factor, take that line at infinity. The
+residual affine polynomial of degree at most $d-1$ has at most $p(d-1)$
+zeros by slicing in one coordinate and counting the roots of its leading
+coefficient on the exceptional slices. The line itself contains at most
+$p$ balanced points. Without a rational line factor, the $p+1$ lines
+through any rational zero give at most $1+(p+1)(d-1)\le pd$ zeros.
+Apply these bounds to $P_{S,d}$, which vanishes on $Z_S$.
+\end{proof}
+
+\begin{proposition}[Charging chords to line factors]\label{prop:factorcharge}
+Suppose a degree-$d$ form, $d<p$, vanishes on $D(Y)$. For its $l$
+distinct rational line factors $K_{u_i}$ put $r=d-l$,
+$\delta_0=\sum_i(1-w_Y(u_i))$, and $B(l)=l(p-1)-(g/p)\binom l2$.
+Then
+\begin{equation}\label{eq:factor}
+ |D(Y)|+p(N-1)/g\le dW+(p+1-d)\sum_i w_Y(u_i).
+\end{equation}
+The number of ordered chords covered by the factors, divided by $N$, is
+at most $B(l)-(g/p)(p-l+1)\delta_0$. In particular $d\ge k+1$.
+\end{proposition}
+\begin{proof}
+Sum \eqref{eq:energy} over $D(Y)$. An ordinary line meets the zero set in
+at most $d$ points, and a factor contains at most $p+1$, proving
+\eqref{eq:factor}. Before subtraction of overlaps, factor $i$ covers
+$N(k-1)+e_Y(u_i)=N(p-1)-M(1-w_Y(u_i))$ ordered chords.
+At a point $v$ on $a\ge2$ factors, \eqref{eq:energy} gives
+\[
+ C_Y(v)\ge(M/p)\Big(a-1-\sum_{i:v\in K_{u_i}}(1-w_Y(u_i))\Big).
+\]
+Subtract $(a-1)C_Y(v)$ for each such point. Use $(a-1)^2\ge\binom a2$,
+$\sum_v\binom a2=\binom l2$, and $\sum_{v\in K_{u_i}}(a-1)=l-1$ on
+each factor. This gives the stated covered-chord bound.
+
+If $z$ directions are left and $A$ is their chord count divided by $N$,
+the line cap gives $A\le(h-1)z$. After removing one copy of each
+factor, any ordinary line meets the remaining directions in at most $r$
+points. Summing \eqref{eq:energy} over these directions yields
+$gz+pA\le r(p^2-k-gl+g\delta_0)$. Combining the two bounds gives
+\[
+\begin{split}
+ N-1\le B(l)&+\frac{r(h-1)(p^2-k-gl)}{p(h-1)+g}\\
+ &-g\delta_0\left(\frac{p-l+1}{p}
+                  -\frac{r(h-1)}{p(h-1)+g}\right).
+\end{split}
+\]
+The parenthesis is positive since $r+l<p$. Also
+$(h-1)(p^2-k)/(p(h-1)+g)<p-1$, since $h<p$.
+It follows that $kp-1\le d(p-1)$, excluding $d\le k$.
+\end{proof}
+
+\begin{proposition}[Full layers and Lagrange interpolation]\label{prop:fullnormals}
+For a full normal $u$ of $Y$ put $s_u=|K_u\cap B_X|$. Then $s_u\ge1$,
+$|Z_Y|\ge ps_u$, and $\sum_{u\ {\rm full}}s_u\le d_Y$.
+For every full normal $s_u\le(p-1)/2$ and $d_Y\le k-1+(p-1)/2$.
+Two distinct full normals imply $d_Y\le2k-2$. If their occupied level
+sets are $I,J$, their cell multiplicities satisfy
+\begin{equation}\label{eq:lagrange}
+ m_{ij}=\frac{H_0(i,j)}{G_I'(i)G_J'(j)}\pmod p,\qquad
+ G_I(z)=\prod_{i\in I}(z-i),\quad \deg H_0\le2k-2-d_Y .
+\end{equation}
+The integer entries are between $0$ and $h$, and each row and column
+sums to $p$.
+\end{proposition}
+\begin{proof}
+For $v\in K_u\cap B_X$ the entire pencil energy of $Y$ is $M=e_Y(u)$.
+Its other $p$ normals are balanced. The full profile also annihilates
+$P_{Y,d_Y}$ modulo $p$, so $K_v$ is a factor. For fixed $u$ these lines meet only at $u$,
+giving at least $ps_u$ balanced points. Lines obtained from different
+full normals are distinct since each has a unique unbalanced point.
+
+Put $m=(p-1)/2$. In a $p$-point layer select a point $a$ such that every
+line through it contains at most $m$ other points. If a line contains
+more than $m+1$ points, take $a$ off it, using the line cap. Group the
+other $2m$ points by direction from $a$, and pair positions $i,i+m$ in
+the grouped list. Each pair spans a line missing $a$. The product of
+these $m$ equations isolates $a$ in the layer, so some binary moment
+of degree at most $m$ has nonzero sum there. Its homogeneous moment
+polynomial vanishes at each functional perpendicular to a missing
+direction, since that projection of the $p$ points is bijective.
+There are at most $m$ missing layer directions, including every member
+of $K_u\cap B_X$. Multiplying the separator by the $k-1$ other layer
+equations isolates $a$ in $Y$, proving the degree bound.
+
+For two full normals, every monomial $i^\alpha j^\beta$ with
+$\alpha+\beta<d_Y$ annihilates $(m_{ij})$ on $I\times J$ modulo $p$.
+The rectangle $0\le\alpha,\beta<k$ indexes a basis for grid functions.
+If $d_Y>2k-2$, all entries vanish, contrary to their caps and positive
+total. The reciprocal-derivative weights in \eqref{eq:lagrange} follow
+from $\sum_{i\in I}i^a/G_I'(i)=0$ for $0\le a\le k-2$, by univariate
+Lagrange interpolation. In particular every weighted monomial of total
+degree at most $2k-2-d_Y$ in the rectangle annihilates the low-degree
+tests. Their number is exactly the codimension of those tests, by
+$(\alpha,\beta)\mapsto(k-1-\alpha,k-1-\beta)$, and they are independent.
+\end{proof}
+
+\subsection{Cyclotomic energy and parity}
+
+\begin{lemma}\label{lem:local}
+Let $u$ be unbalanced. Let $j$ be the first nonzero local moment index
+through $p-2$, setting $j=p-1$ for a full profile. Then
+$v_\pi(\widehat{\one_S}(u))=j$. At least $j+1$ counts differ from
+$k$, and $e_S(u)\ge\max\{2j,(p-1)p^{2j/(p-1)}/p\}$.
+If $j>m=(p-1)/2$, then $e_S(u)$ is a multiple of $2p$ and
+$e_S(u)\ge2p(j-m)$. An odd multiplier $k$
+in a spectral pair must be a square modulo $p$.
+\end{lemma}
+\begin{proof}
+Normalize $v_\pi(\pi)=1$. The Eisenstein polynomial for $\pi$ gives
+a discrete valuation ring with residue field $\F_p$, and
+$p=\prod_{a=1}^{p-1}(1-\zeta^a)$ gives $v_\pi(p)=p-1$. Expand
+$\sum_t n_t(1-\pi)^{[t]}$ using representatives $0\le[t]<p$. Through
+degree $j-1$ the binomial coefficients summed against $n_t$ vanish
+modulo $p$, and the coefficient at $j$ has leading moment divided by
+$j!$, up to the sign $(-1)^j$. This gives valuation $j$ when $j<p-1$. A full sum divided by $p$
+reduces to $k\ne0$, giving the endpoint. The centered vector
+$a_t=n_t-k$ is nonzero modulo $p$ on its entire support. It is
+orthogonal to the powers of degrees $0,\ldots,j-1$ there, so
+Vandermonde independence gives support at least $j+1$. The absolute
+norm of the nonzero Fourier sum is at least $p^j$, since the prime
+ideal $(\pi)$ has norm $p$ and occurs with exponent $j$ in the
+factorization of the principal ideal of the sum. Its $p-1$ conjugates
+have sum of squared moduli $p e_S(u)$ by Parseval. Arithmetic--geometric
+mean gives the stated real lower bound.
+
+Write $\chi$ for the quadratic character extended by zero. For $j>m$ the numbers $b_t=p^{-1}\sum_x a_x\chi(t-x)$ are
+integers, since $\chi(t-x)\equiv(t-x)^m\bmod p$. They have sum zero.
+The Gauss sum $\gamma=\sum_t\chi(t)\zeta^t=\sum_t\zeta^{t^2}$ satisfies
+$\gamma\bar\gamma=p$ by the change $(x,y)\mapsto(x-y,x+y)$, and
+$v_\pi(\gamma)=m$. For $c\ne0$,
+$\widehat b(c)=\widehat a(c)\chi(c)\gamma/p$. Parseval gives
+$e_S(u)=p\sum b_t^2$, and $\widehat b(1)$ has valuation $j-m$. Its
+binomial expansion therefore forces the moments of $b$ through degree
+$j-m-1$ to vanish modulo $p$.
+
+In general a nonzero zero-sum integral vector with moments vanishing
+below $l\le p-1$ has positive mass at least $l$. Otherwise the
+positive and negative multisets of indices have common size $s<l$ and
+equal first $s$ power sums. Newton's identities, with $s!$ invertible,
+make the two root multisets identical. For $a$ this gives $\sum a_t^2\ge\sum |a_t|\ge2j$.
+For $b$ it gives $\sum b_t^2\ge\sum|b_t|\ge2(j-m)$, and its square
+sum is even since $\sum b_t=0$.
+
+Finally $\det H\,\overline{\det H}=N^N$ gives
+$v_\pi(\det H)=mN$. Thus $\alpha=\det H/\gamma^N$ is a local unit and
+$\alpha\bar\alpha=k^N$. Conjugation acts trivially on the residue
+field. For odd $N$ this forces $k$ to be a square. This is the
+determinant obstruction for generalized Hadamard matrices
+\cite{DeLauney}.
+\end{proof}
+
+\section{The universal degree bound at multipliers two, three, and four}\label{sec:degree}
+
+A degree bound obtained by counting all chords can lose most of its
+force when many chords lie on a single factor. We first study a pencil
+in which particularly few directions occur. Its parallel sections force
+factors at prescribed points of the pencil. After this step an incidence
+inequality uses both a lower and an upper bound on \emph{every} pencil.
+
+\subsection{Three pencil estimates}
+
+\begin{lemma}[Planar directions]\label{lem:slopes}
+A noncollinear $n$-point set in $\F_p^2$ with $n\le p$ determines $a$
+directions with $n\le2a-3$. In particular a nonaffine graph on $\F_p$
+determines at least $(p+3)/2$ finite slopes.
+\end{lemma}
+\begin{proof}
+We give the prime-field direction argument of Sz\H{o}nyi
+\cite{Szonyi1996,Szonyi1999}.
+We may assume $2a-3<p$, and $a\ge3$. Form
+$H(Z,U,V)=\prod_{(x,y)}(Z-xU-yV)$ and let $J$ be the monic quotient
+of $Z^p$ by $H$ in $Z$. In $HJ$ the coefficient of $Z^{p-i}$ is
+homogeneous of degree $i$ in $U,V$. At the $p+1-a$ injective
+projective functionals the specialization is $Z^p-Z$, since $H$ divides
+this polynomial and subtracting $Z$ does not change the quotient.
+Thus the coefficients for $0<i<p+1-a$ vanish identically. At a
+noninjective functional write $HJ=Z^p+g(Z)$, $\deg g\le a-1$.
+Its $b$ distinct projected values are roots of $g+Z$, a nonzero
+polynomial since $H$ has a repeated root. Also $g'\ne0$, since
+otherwise $g$ is constant and $H$ has only one distinct root,
+contradicting noncollinearity. At roots of $H$ the derivative has
+total multiplicity at least $n-b$. Hence $b\le a-1$ and $n-b\le a-2$.
+\end{proof}
+
+\begin{lemma}[Sparse pencils from a full layer]\label{lem:minor}
+Let $X$ have a full normal $v$. For every scalar projection on a $p$-point
+layer which repeats a value, extend its nonzero functional to $s$ on the
+ambient space. At most $k-1$ points of $\PP\langle s,v\rangle$ are
+balanced for $X$. Distinct projective functionals on the layer
+orientation give distinct pencils.
+\end{lemma}
+\begin{proof}
+Let $c_1,\ldots,c_k$ be the occupied levels and $a_i$ the Fourier sum
+of layer $i$ at $s$. At least one $a_i\ne0$ by the cyclotomic criterion.
+At $s+\lambda v$ balance would give $\sum_i a_i\zeta^{\lambda c_i}=0$.
+Any $k$ rows of the prime Fourier matrix in these columns are
+independent (Chebotarev's theorem, cf.\ \cite{TaoMinor}). Indeed
+$\det(z_i^{[c_j]})$ is the Vandermonde in $z_i$ times an integer
+polynomial whose value at $(1,\ldots,1)$ is
+$\det\big(\binom{[c_j]}{i-1}\big)$, by taking the lowest alternating
+term of the expansion about $1$. This is a unit modulo $p$, by the
+Vandermonde in the $c_j$ divided by $\prod_{i=0}^{k-1}i!$.
+At distinct $z_i=\zeta^{\lambda_i}$ the quotient is still a unit
+modulo $\pi$, and the Vandermonde is nonzero. This gives the bound,
+since $v$ is unbalanced. Taking the quotient of the pencil by $v$
+recovers the layer functional.
+\end{proof}
+
+\begin{lemma}[Reduced profiles in a pencil]\label{lem:pencilpoly}
+In a pencil with $b$ unbalanced normals, each nonconstant reduced profile
+has degree at most $b-2$. If $X$ has no full normal then for every
+projective line $K$
+\begin{equation}\label{eq:ghidelli}
+       |D(Y)\cap K|\le |Z_X\cap K|\le p-1-\lfloor p/(k+1)\rfloor .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first assertion is a special case of Adriaensen, Sz\H{o}nyi, and
+Weiner \cite[Theorem~1.7]{ASW} (extending Kiss and Somlai
+\cite[Proposition~3.1]{KissSomlai} to multisets); we include the short
+proof for completeness, and then establish the second, rich-direction
+bound \eqref{eq:ghidelli} for multisets without full normals.
+Reduce \eqref{eq:pencil} modulo $p$. The result is a polynomial identity
+on the quotient plane, since each variable has degree below $p$. In
+each positive grade $j$ we obtain $\sum_i a_{ij} L_i^j=0$, where
+$a_{ij}=[t^j]n_i(t)$. Any at most $j+1$ distinct binary powers are
+independent by the Vandermonde matrix and $j!\ne0$, including the
+point at infinity by homogeneous coordinates. This gives the first assertion,
+and in the absence of full normals $b\ge3$.
+
+We give a multiset form of the polynomial argument for rich directions
+\cite{Ghidelli}. Take an unbalanced normal at infinity, and use coordinates
+in which the $q=|Z_X\cap K|$ balanced functionals have finite parameters
+$m$. Include projected points $(a,c)$ with their multiplicities in
+\[
+ H(T,m)=\prod_{(a,c)}(T-am-c),\qquad h(T)=T^p-T.
+\]
+Successive monic division gives
+$H=h^k+\sum_{j=1}^k A_j(T,m)h^{k-j}$ with $\deg_T A_j<p$.
+Each division reduces the total-degree bound on the quotient by $p$
+and preserves the bound on the remainder. The coefficient of $T^i$
+in $A_j$ thus has $m$-degree at most $jp-i$. At any balanced $m_0$, the
+coefficient of $w^i$ in $H(T,m_0+w)$ is divisible by $h^{k-i}$
+for $i<k$. At most $i$ of the $k$ factors vanishing at each root of
+$h$ can lose their zero. Uniqueness of the expansion in powers of $h$
+therefore makes every coefficient of $A_j$ vanish to order at least $j$
+at $m_0$. It follows that $\deg_T A_j\le js$, $s=p-q$.
+
+Suppose $(k+1)s\le p$. There is another unbalanced, finite parameter.
+Specialize there and strip the largest power of $h$ dividing $H$.
+A positive-degree quotient has the form
+$J=h^n+A_1h^{n-1}+\cdots+A_n$ with $A_n\ne0$. Every root of $J$ is
+rational and is a zero of $A_n$, so there are at most $ns$ distinct
+roots. If $J'\ne0$, their multiplicities and the expansion give
+\[
+                 np-ns\le\deg J'\le(n-1)p+s-1.
+\]
+Here $h'=-1$ and $1\le s<p$. This contradicts $(n+1)s\le p$.
+Hence $J'=0$ and all remaining multiplicities are multiples of $p$.
+The plane cap forbids adding a stripped copy of $h$ to a positive such
+multiplicity. Stripping none of the factors would give a full normal,
+and a constant quotient gives a balanced normal. This proves
+\eqref{eq:ghidelli}.
+\end{proof}
+
+\subsection{Forcing factors from parallel sections}
+
+Assume a nonzero form $F$ of degree $d\le b_0=2k-1$ contains $D=D(Y)$.
+Write $q_K=|D\cap K|$. Two parallel lines of $k$ points determine at
+least $\min(p+1,2k)$ directions in their plane. Indeed, in coordinates
+at heights $0,1$ the transverse slopes are indexed by $B-A$, and the
+common direction is additional. If $2k>p$, every translate of $A$
+meets $B$. Otherwise a difference set of size at most $2k-2$ could
+be enlarged to a set $C$ of that size. The polynomial
+$\prod_{c\in C}(y-x-c)$ would vanish on $A\times B$ with coefficient
+$(-1)^{k-1}\binom{2k-2}{k-1}\ne0$ at $x^{k-1}y^{k-1}$.
+For total degree at most $2k-2$ this coefficient equals the sum of grid
+values divided by $G_A'(x)G_B'(y)$, by univariate Lagrange interpolation
+in each coordinate. This proves the required Cauchy--Davenport estimate.
+More than $d$ directions on a projective line make it a rational
+linear factor of $F$.
+
+Suppose $q_{K_0}<k$. First, \emph{every} parallel section has size at
+most $k$. Indeed a collinear section obeys the line cap. A noncollinear
+section with at least $k$ points contains a triangle for $k=2,3$, or
+four noncollinear points for $k=4$. In the latter case
+Lemma~\ref{lem:slopes} gives at least four directions, and in the former
+the triangle gives three. Both contradict $q_{K_0}<k$. Now the $p$
+section sizes sum to $kp$. Each is exactly $k$, and each is collinear by
+the same direction test. This is already impossible when $p-k<k$.
+
+In the remaining cases $2k\le p$ and two parallel $k$-point lines force
+a factor. For each of the at most $k-1$ section directions $v\in K_0$
+let $R_v$ be the bases of its $k$-point lines in the quotient by $v$.
+Put $r_v=|R_v|$. Then $\sum_v r_v=p$ and the quotient line cap on
+$R_v$ is $\lfloor p/k\rfloor$. Every direction of $R_v$ forces a
+factor through $v$. Such a factor differs from $K_0$ because its lines
+come from different parallel sections. Thus the factors forced at two
+different $v$ on $K_0$ are distinct.
+
+Write $l$ for the number of distinct factors through a fixed such $v$.
+A nonfactor through $v$ has at most $d-l$ off-$v$ zeros. If $d-l<k$,
+a selected point off a fixed full $v$-line sees its $k$ points in $k$
+distinct directions. Its plane with the line must be a factor
+orientation. Each such plane has room for $p-k$ exterior points, giving
+\begin{equation}\label{eq:factorpencil}
+                       l\ge\left\lceil k(p-1)/(p-k)\right\rceil .
+\end{equation}
+For $k=3,4$ consider further the case $l\ge d-1$. If every occupied
+$v$-line is full, its $p$ quotient points are noncollinear and force
+$(p+3)/2$ factors by Lemma~\ref{lem:slopes}. When the quotient cap is
+two they force at least $p$, since at most $(p-1)/2$ pairs have any one
+direction. Otherwise take $y$ on a shorter occupied $v$-line. Every
+nonfactor through $v$ has at most two directions, hence every section
+of this orientation is a $k$-point line by the size argument above.
+The line through $y$ must have direction other than $v$. In particular
+there is a residual linear factor off $v$, and the $p+1-l$ different
+directions so obtained lie on it. Their lines through $y$ put at least
+$1+(p+1-l)(k-1)$ points in a plane. Since $l\le2k-2$, this exceeds $p$
+for $k=3$, $p\ge7$, and for $k=4$, $p\ge11$.
+
+Here are all uses of these alternatives.
+\begin{itemize}
+\item At $k=2$, $p\ge5$, the $p$ sections have the same direction.
+Their $p$ quotient points are noncollinear by the plane cap and
+force $(p+3)/2>3$ factors.
+\item At $k=3$, $p\ge17$, the majority has at least nine bases,
+exceeds the quotient cap, and forces at least six factors. At
+$p=7,11,13$ it has at least $4,6,7$ bases, forcing at least $4,5,5$
+factors respectively. Thus $l\ge d-1$. The all-full alternative
+exceeds degree five at $7$ by the quotient cap two, and at $11,13$
+by the ordinary direction bound.
+\item At $k=4$, $p=11,13$, the majority has at least $4,5$ bases
+against caps $2,3$, respectively. It forces at least four factors.
+Equation~\eqref{eq:factorpencil} now gives at least six, so $l\ge d-1$.
+The all-full alternative at $11$ uses cap two, and at $13$ forces eight.
+For $p\ge17$, two base sets exceeding $\lfloor p/4\rfloor$ each force
+at least four disjointly counted factors. Otherwise one has at least
+$p-2\lfloor p/4\rfloor\ge9$ bases, forcing at least six factors.
+Again $l\ge d-1$, and the all-full alternative forces more than seven.
+\end{itemize}
+The case $k=p-1$ is impossible by the line cap. At $(p,k)=(5,3),(7,4)$
+the short-pencil alternative was already impossible by $p-k<k$. Thus
+in every remaining case $q_K\ge k$ on every line. Lemma~\ref{lem:minor}
+excludes full normals of $X$, so Lemma~\ref{lem:pencilpoly} applies.
+
+\subsection{Counting the factors}
+
+Put $n=|D|$. The identities $\sum_K q_K=(p+1)n$ and
+$\sum_K q_K(q_K-1)=n(n-1)$ give the quadratic incidence polynomial
+(cf.\ \cite[Lemma~8.5]{FergusonIosevich})
+\begin{equation}\label{eq:inc}
+ \sum_K(q_K-a)(q_K-b_0)
+ =n^2-\{1+(a+b_0-1)(p+1)\}n+ab_0Q .
+\end{equation}
+Write $\mu_{a,b_0}$ for the minimum of the right side over real $n$.
+If $a\le q_K\le U$ everywhere, and $q_K\le b_0$ off $l$ factor lines,
+the sum is at most $l(U-a)(U-b_0)$ for $U\ge b_0$, and at most zero
+otherwise. Here $l$ henceforth counts \emph{all} distinct rational factors.
+
+If $l$ factor lines cover $D$, any affine plane of a factor orientation
+has at most $(l-1)k$ selected points. From a point outside the plane the
+chords to its section must use one of the other $l-1$ factor planes,
+each cutting it in a line. There is an outside point by the plane cap.
+Covering $Y$ by the factor planes through a selected point therefore gives
+\begin{equation}\label{eq:cover}
+                        kp\le1+l((l-1)k-1).
+\end{equation}
+
+For $k=2$ use $(a,b_0)=(2,3)$. Its minimum is $2p^2-4p-1/4$.
+Using $U\le2p/3$ from \eqref{eq:ghidelli}, the excess over
+$3(2p/3-2)(2p/3-3)$ is $2p^2/3+6p-73/4>0$ for $p\ge5$.
+For $k=3$, $\mu_{3,5}=(11p^2-52p-4)/4$. At $p\ge19$, four or more
+distinct factors force complete splitting, contradicting $3p\le56$
+from \eqref{eq:cover}. With $l\le3$, subtracting
+$3(3p/4-3)(3p/4-5)$ leaves $17p^2/16+5p-46>0$.
+At $p=7,11,13,17$, the integral upper bounds $U=5,8,9,12$ give
+$0,75,120,315$ with five factors, below $171/4,755/4,1179/4,2291/4$
+respectively (the $(11,3)$ comparison $755/4>75$ agrees with
+\cite[Lemma~10.7]{FergusonIosevich}). At $p=5$ all $q_K=3$, whereas $3Q/(p+1)$ is nonintegral.
+
+For $k=4$ at $p=7$ the bounds $4\le q_K\le5$ contradict
+$\mu_{4,5}=335/4>0$, independently of $F$. Take $p\ge11$ and write
+$\mu=\mu_{4,7}=3p^2-27p-9/4$. If $l\le4$, then $U\le4p/5$ and
+\[
+ \mu-4(4p/5-4)(4p/5-7)=11p^2/25+41p/5-457/4>0 .
+\]
+If $F$ does not split and $l\ge5$, it has five distinct linear factors
+and a quadratic $G$ without a rational linear factor. Let $H_1$ be an
+affine plane of a factor orientation $W_1$. For the polar form $B_G$,
+the subspace $\{v:B_G(v,W_1)=0\}$ is proper, as otherwise $G$ has rank
+at most one. The at least $3p$ selected points outside $H_1$ cannot
+belong to a translate of this subspace by the plane cap. Choose two,
+$y_1,y_2$, whose difference is outside it. Points $z\in Y\cap H_1$
+using a linear factor for either $z-y_i$ lie on at most eight lines.
+For the others $G(z-y_1)=G(z-y_2)=0$, whose difference is a
+nonconstant affine linear equation on $H_1$. Nine lines suffice, so
+$|Y\cap H_1|\le36$. Each point thus sees at most $5(36-1)=175$
+others along factor planes. If a chord $ab$ avoids these factors,
+any point off its line must use a factor to $a$ or $b$, since three
+triangle directions on a line cannot all be zeros of $G$.
+Thus $4p\le4+2\cdot175=354$, giving $p\le83$. If the five factors
+cover $D$, \eqref{eq:cover} gives $p\le19$.
+For $11\le p\le83$, \eqref{eq:ghidelli} gives $U\le(4p-1)/5$.
+The excess of $\mu$ over the resulting five-factor bound is
+$(-4p^2+372p-3069)/20$, positive at the endpoints and concave.
+
+In the split case \eqref{eq:cover} gives $4p\le162$, so $p\le37$.
+At $37$ six factors give $4p\le115$. With seven, the plane bound is
+$24$. From a fixed point at least $(4p-1)/3>21$ directions occur,
+so some chord $ab$ uses precisely one factor (there are at most $21$
+pair intersections). Outside the common factor plane, a point must
+use different factors to $a$ and to $b$. The $6\cdot5$ choices
+each specify one line, giving $4p\le24+30\cdot4=144<148$.
+
+The final incidence comparisons are as follows. Each row gives the
+upper bound on $q_K$, the upper bound in \eqref{eq:inc}, and four times
+its real minimum. In the last four rows the middle list gives the
+minimum integer sum of least residues in each successive exact degree
+$1,\ldots,s$.
+\begin{center}\small
+\begin{tabular}{rlrrr}
+\toprule
+$p$ & Residue minima & $U$ & $7(U-4)(U-7)$ & $4\mu$\\
+\midrule
+11 & \eqref{eq:ghidelli} &8&28&255\\
+13 & \eqref{eq:ghidelli} &10&126&615\\
+17 & \eqref{eq:ghidelli} &13&378&1623\\
+19 & $171,133,95$ &14&490&2271\\
+23 & $253,184,161,115$ &17&910&3855\\
+29 & $406,319,290,232,203,174$ &21&1666&6951\\
+31 & $465,372,310,279,186,186,186$ &22&1890&8175\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each listed minimum exceeds $4p$ in its row. Replacing a zero residue
+by $p$ only increases the mass. Hence a nonconstant profile must have
+degree greater than $s$, and Lemma~\ref{lem:pencilpoly} gives at least
+$s+3$ unbalanced normals per pencil, yielding $U=p-s-2$.
+
+For specificity the twenty entries can be calculated by the following
+exhaustive formula. In degree $j\ge2$ translate the input to cancel the
+coefficient in degree $j-1$, and dilate it to take the leading
+coefficient $a$ through representatives of
+$\F_p^\times/(\F_p^\times)^j$. For each
+$g(x)=ax^j+\sum_{i=1}^{j-2}a_ix^i$, enumerate all $p^{j-2}$ choices
+of the displayed lower coefficients. With $h_v=|\{x:g(x)=v\}|$,
+start at $S_0=\sum_x[g(x)]_p$ and minimize the $p$ sums obtained from
+$S_{c+1}=S_c+p(1-h_{p-1-c})$. This accounts for every constant term.
+In degree one the values permute the field. At $(p,j)=(31,7)$ there
+are $31^5=28{,}629{,}151$ choices before the shifts.
+The comparisons prove Theorem~\ref{thm:degree}, including the
+opposite-side assertion by symmetry.
+
+Even at the four primes in the enumeration, degree at most six is
+excluded analytically. At $19,23$, the choices $(a,b_0)=(4,6)$ and
+$U=15,18$ give upper bounds $594,1008$ with six factors, below
+$3815/4,5999/4$. At $p\ge29$ in
+degree at most six, five distinct factors force splitting and
+$4p\le115$. With at most four factors the difference
+$(15p^2-84p-4)/4-4(4p/5-4)(4p/5-6)$ is positive for $p\ge29$.
+
+\begin{corollary}\label{cor:17}
+At $p=17$, odd multipliers $3,5,7,11$ are impossible. A spectral pair
+of size $68$ would satisfy $d_X,d_Y\ge8$.
+\end{corollary}
+\begin{proof}
+The four odd multipliers are nonsquares, so Lemma~\ref{lem:local}
+applies. At multiplier four the analytic comparison is
+$1623/4=405.75>378$.
+\end{proof}
+In view of Theorem~\ref{thm:fuglede} and the smaller-prime results cited
+above (including the preprint \cite{FergusonIosevich} for $p=11$), $17$
+is, to our knowledge as of December~2026, the smallest prime for which
+the three-dimensional conjecture remains open.
+
+\section{Multipliers four through twelve at \texorpdfstring{$p=13$}{p = 13}}\label{sec:large}
+
+We now take $p=13$, so $Q=183$ and $m=6$. Write $E_S=e_S/26$,
+$U_S=\sum E_S^2$ and $F_S=P_{S,d_S}$. We will use $E_S$ as an integer
+weight only when local divisibility has been established. At $k=3,4,6$
+the right side of \eqref{eq:variance}, with $V=26^2U_S$, becomes,
+respectively,
+\begin{equation}\label{eq:threebounds}
+ \frac{42237}{U_S-108},\qquad
+ \frac{135252}{U_S+144},\qquad
+ \frac{693693}{U_S+2484}.
+\end{equation}
+The denominators are positive by the variance identity. A line which
+is not a factor of $F_S$ has at least $14-d_S$ unbalanced normals.
+We call $K_v$ an \emph{injective pencil for $S$} when projection of $S$
+along $v$ is injective. For $S=X$ this holds at all $v\in B_Y$ by
+\eqref{eq:zeros}, and these pencils cover all normals by blocking. We
+use the same convention with $X$ and $Y$ exchanged.
+
+Two elementary procedures will be used repeatedly. First, if each
+nonzero value of $F_S$ costs energy at least $\ell$, then on any
+injective nonfactor pencil every point has energy at most
+$M-(13-d_S)\ell$, since at least $13-d_S$ other points have nonzero
+moment. Every point of larger energy consequently lies on a factor
+pencil indexed by an unbalanced normal of the partner. Each such pencil carries total energy
+$M$, and there are at most $d_S$. Hence, with $R_0=(13-d_S)\ell$,
+\begin{equation}\label{eq:reserve}
+                   V_S\le(M-R_0)T+R_0 d_S M .
+\end{equation}
+Overlaps only decrease the energy of the exceptional union.
+
+Second, an exact-degree $j\ge2$ univariate profile can be enumerated by
+centering its argument, then evaluating
+$a t^j+\sum_{i=0}^{j-2}a_i t^i$ for each $a\ne0$ and all lower
+coefficients. Input dilations permit one leading coefficient per
+$j$th-power coset when the statistic is invariant under reparametrization.
+For residues $v_t\in[0,12]$, put $L=(13k-\sum_t v_t)/13$.
+Keep the profile exactly when $L$ is an integer between zero and the
+number of zero residues. Choose $L$ zeros to lift to $13$. Its energy is
+\begin{equation}\label{eq:liftenergy}
+          \sum_t(v_t-k)^2+13(13-2k)L .
+\end{equation}
+For degree one enumerate $at+c$, $a\ne0$. These formulas specify all
+small profile tables below.
+
+\subsection{Odd multipliers, large multipliers, and size 117}
+
+The nonzero squares modulo $13$ are $1,3,4,9,10,12$. Lemma~\ref{lem:local}
+therefore excludes $k=5,7,11$. For $k=10,11,12$ (already covered by
+Malikiosis's interval $p^2-(p-1)\sqrt p<|A|<p^2$ \cite{Malikiosis}, with
+$k=11,12$ also excluded by \cite[Corollaries~3 and~5]{Fallon}), the
+variance bound with $V=MT$ directly gives $|D|\ge143,163,181$, respectively. The upper bounds on $d$
+from Lemma~\ref{lem:momentdegree} are $10,9,7$, respectively. Even the
+weaker projective root bound $13d+1$ is smaller in each case. Equivalently
+the degree lower bounds $k+1$ from Proposition~\ref{prop:factorcharge}
+already exceed these ceilings.
+
+At $k=9$ we give the three steps separately.
+\begin{enumerate}
+\item Here $N=117$, $M=468$, $T=18720$. Equation~\eqref{eq:variance}
+with $MT$ gives $|D|\ge841/7>120$. Degree at most nine allows at most
+$118$ zeros. Both degrees are at most ten by
+Lemma~\ref{lem:momentdegree}. Concretely, a nonconstant deficit profile
+$13-n_t$ has mass $52$, below the linear residue mass $78$. Such a
+profile exists by the balanced-or-full argument of that lemma.
+Thus $d_X=d_Y=10$.
+\item Where $F_X$ is nonzero the deficit has exact degree two.
+Centering leaves the $12\cdot13$ choices $at^2+c$. Their minimum
+residue mass is $52$. At that mass the energies given by
+\eqref{eq:liftenergy} with mean four are $104,156$. At least three other such contributions
+on each injective nonfactor pencil leave at most $156$ at any one point.
+\item The exceptional pencils have total energy at most $10M$. Thus
+$V_X\le156\cdot18720+312\cdot4680=4{,}380{,}480$.
+Equation~\eqref{eq:variance} gives $|D(X)|\ge10933/71$, hence
+$|D(X)|\ge154>131$, exceeding the zero bound for $F_Y$.
+\end{enumerate}
+
+\subsection{Size 104}
+
+At $k=8$ one has $(M,T)=(520,16744)$.
+Taking $V=MT=8{,}706{,}880$ gives $|D|>97$, hence both degrees are at
+least eight, and Lemma~\ref{lem:momentdegree} bounds them by ten.
+At degrees $8,9,10$, Lemma~\ref{lem:local} gives
+$R_0=(13-d)26(d-6)=260,312,312$ in \eqref{eq:reserve}. Thus the
+energy outside the exceptional union is at most $260$, improving to
+$208$ at degree ten. Its union has energy at most $10M$, so
+\[
+ V_S\le260T+260(10M)=5{,}705{,}440.
+\]
+This gives $|D|>121>118$ and forces both degrees to be ten. Repetition
+with $V_S\le208T+312(10M)=5{,}105{,}152$ yields $|D|>127$.
+
+A decic having $128$ rational projective zeros must consist of ten
+distinct concurrent rational lines. With no rational factor it has at
+most $1+14\cdot9=127$ zeros. With $1\le l\le9$ distinct lines and a
+nonconstant line-free residual, the bound is
+$13l+1+1+14(9-l)=128-l$. A union of at most nine lines alone
+contains at most $118$ points. For ten distinct lines with maximum concurrency $s$,
+$2\le s\le9$, start with $s$ concurrent lines. Each additional line
+already meets them in $s$ distinct points, so the union has size at
+most $131-(10-s)(s-1)\le123$. Now project $X$ from the concurrency
+direction of $F_Y$. The image determines at most ten planar directions
+and hence injects into a line along a missing direction. Its at most
+thirteen fibers each have size at most $h=5$, giving $104\le65$.
+
+\subsection{Size 78}
+
+Here $M=546$, $T=12714$, $W=163/7$, and $\sum E_S=489$.
+Proposition~\ref{prop:factorcharge} gives $d\ge7$. At $d=11$ a
+nonfull unbalanced profile is linear, of energy $182$ at mass $78$.
+A full normal costs $546=3\cdot182$, but $182\nmid12714$. For
+$d=7,8,9,10$, use $\ell=26(d-6)$ in \eqref{eq:reserve}. The respective
+variance upper bounds are $5{,}554{,}692$, $4{,}771{,}884$,
+$4{,}508{,}244$, $4{,}678{,}596$, giving $|D|\ge65$ throughout.
+If $d_X=7$, \eqref{eq:factor} gives
+$65+143\le7(163/7)+7\sum w_Y(u_i)$, so the sum is at least $45/7$.
+There must be seven line factors, covering all chords. The overlap
+bound of Proposition~\ref{prop:factorcharge} would require
+$77\le B(7)=84-147/13<77$.
+
+At degrees $8,9,10$ the nonfull positive weights $E$ are all
+integers in $[2,13]$, $[3,12]$, $[4,10]$, respectively, with every
+integer in the indicated interval occurring. This follows by
+\eqref{eq:liftenergy} in degrees at most $4,3,2$. The full weight
+is $21$. Two full normals would give a $6$-by-$6$ grid as in
+\eqref{eq:lagrange} with numerator of degree at most two. At $d=10$ its numerator would be a nonzero constant, giving a
+rank-one matrix modulo $13$ with all entries positive. If every entry
+is at least two, the row and column sums make it $2\mathbf J+\Pi$ for
+a permutation matrix $\Pi$, of rank at least five. Otherwise pivot
+at a $1$, with pivot row $b_1,\ldots,b_6$. Some entry $s$ in its
+column is at least two. The corresponding row consists of the least
+residues of $s b_j$, so $\sum_j\lfloor s b_j/13\rfloor=s-1$.
+At $s=2$ all floors vanish. At $s=3$ two positive floors would
+require two entries at least five, and at $s=4$ three would require
+three entries at least four, both impossible since $\sum_j(b_j-1)=7$.
+For $s=5,6$ the sum of floors is at most
+$\sum_j(b_j-1)/2=7/2<s-1$. Thus degree ten already excludes this grid.
+
+For the remaining numerator degrees, independent affine changes on
+$I,J$ preserve the constraints, and transposition
+interchanges them. Listing the six-subsets through $i\mapsto ai+b$
+gives $14$ orbits and $105$ unordered pairs with repetition.
+Here is the complete interpolation test on each pair. Write the
+numerator as $A(i)+(b+ci)j+Cj^2$, with $\deg A\le2$. Enumerate
+$b,c,C\in\F_{13}$. For each row try all $A(i)$ and retain rows with
+entries in $[0,6]$ summing to $13$, using the least residues in
+\eqref{eq:lagrange}. Three retained values determine $A$ by interpolation.
+Require the remaining rows and all column sums. Degree at most one
+gives no grids, already excluding degree ten as well. Degree at most
+two gives two grids, at the pair represented by
+$\{0,1,2,3,5,11\},\{0,1,2,3,7,9\}$. For each, the maximum count
+on $i+\lambda j=t$, $\lambda\ne0$, is $16>13$. Thus $f_X,f_Y\le1$.
+
+At $d_X=10$, $U_X\le21^2+10(489-21)=5121$, valid also if there is no
+full normal. Thus $|D(X)|\ge92$. If $d_Y\le9$, \eqref{eq:factor}
+gives
+\[
+             9(163/7)-143+5(1+8\cdot10/21)<91 .
+\]
+Here one can use degree ceiling nine by multiplying the form by linear
+factors to reach that degree. The remaining unordered degree pairs are
+$(8,8),(8,9),(9,9),(10,10)$.
+
+At $(8,8)$, $U_Y\le21^2+13(489-21)=6525$, giving $|D(Y)|\ge77$,
+$b_X\le106$. Off the at most eight factors of $F_X$ there are
+at least six unbalanced normals per pencil. The eight exceptions have
+total $Y$-weight at most $1+7\cdot13/21$ in the normalization $w_Y$.
+Equation~\eqref{eq:weighted} therefore gives
+$b_X\ge6(163/7-1-7\cdot13/21)>107$.
+At $(8,9)$ replace $13$ by $12$ in these estimates. Now $U_Y\le6057$,
+$|D(Y)|\ge82$, $b_X\le101$, and $b_X\ge6(163/7-5)>109$.
+
+For the two diagonal cases an exact removal of the full normal is
+important. If $Y$ has one, call it $u_0$. At $v\in B_X\cap K_{u_0}$
+all $21$ units of pencil energy belong to $u_0$. Therefore
+\begin{equation}\label{eq:remove}
+ \sum_{u\in B_Y\setminus\{u_0\}} r_X(u) E_Y(u)^2
+   =\sum_{v\in B_X\setminus K_{u_0}}\ \sum_{u\in K_v}E_Y(u)^2 .
+\end{equation}
+When $f=f_Y=0$ both deletions are empty. For $f=1$ at least one
+pencil is removed on the right, by blocking.
+
+At $(10,10)$ label a nonconstant quadratic by the square class of its
+leading coefficient, denoting the two classes by $+,-$, and linear
+profiles by $L$. Formula~\eqref{eq:liftenergy}, with $at^2+bt+c$,
+gives, for $E=4,5,6,7,8,9,10$ in order, the possibilities
+\[
+             \{+\},\quad\{-\},\quad\{-\},\quad\{+,L\},
+             \quad\{+\},\quad\{+,-\},\quad\{-\}.
+\]
+In a pencil the quadratic coefficients give a dependence among binary
+squares by \eqref{eq:pencil}. Any one, two, or three distinct binary squares are independent
+by the Vandermonde determinant. For four, take all four slopes finite. The unique
+dependence has coefficients $\lambda/G'(s_i)$,
+$G(z)=\prod_{i=1}^4(z-s_i)$, by Lagrange interpolation. Their product
+is square by the squared Vandermonde. Thus four terms require an even
+number of nonsquare coefficients. Partition $21$ into the displayed
+weights, rejecting one to three quadratic terms and four of odd
+nonsquare parity. The remaining lists are
+\[
+ (4,4,4,4,5),\quad(4,4,4,9),\quad(4,5,5,7),\quad
+ (5,5,5,6),\quad(7,7,7).
+\]
+Consequently every nonfull positive weight is at most nine by blocking,
+and the right-hand pencil square sum is at most $147$. On the left of
+\eqref{eq:remove}, ordinary lines have $r_X\ge4$ and the ten possible
+exceptions have $r_X\ge1$. Hence
+\[
+ 4(U_Y-441f)\le147(b_X-f)+3\cdot10\cdot9^2,\qquad
+ 4U_Y\le147b_X+4047 .
+\]
+By \eqref{eq:threebounds} and $|D(Y)|\le183-b_X$ this requires
+$(183-b_X)(13983+147b_X)\ge4\cdot693693$. At $b_X=66$ the left side
+is $2771145<2774772$ and it decreases thereafter. Thus $b_X,b_Y\le65$.
+Cauchy--Schwarz now gives $489^2/65\le U_Y\le(147\cdot65+4047)/4$,
+an impossibility.
+
+At $(9,9)$ an ordinary pencil on the right of \eqref{eq:remove} has at
+least five weights in $[3,12]$ of sum $21$, giving square sum at most
+$9^2+4\cdot3^2=117$. An exceptional pencil has square sum at most
+$12^2+9^2=225$. At most $9-f$ exceptional pencils remain, by
+Proposition~\ref{prop:fullnormals} on $Y$. The left side has $r_X\ge5$
+off at most nine exceptions, on which $r_X\ge1$. Consequently
+\[
+ 5(U_Y-441f)\le117(b_X-f)+108(9-f)+4\cdot9\cdot12^2,\qquad
+ 5U_Y\le117b_X+8136.
+\]
+Now $(183-b_X)(20556+117b_X)\ge5\cdot693693$ fails at $54$ and
+decreases thereafter. Symmetrically $b_X,b_Y\le53$, contradicting
+$489^2/53\le U_Y\le(117\cdot53+8136)/5$. This excludes size $78$.
+
+\subsection{Thirteen-point graphs and size 52}\label{sub:graph}
+
+\begin{lemma}\label{lem:graph13}
+A graph $(t,g(t))$ over $\F_{13}$ annihilating all polynomial moments
+through degree four and having at most six points on a line is quadratic.
+\end{lemma}
+\begin{proof}
+The sums of $t^ig(t)$ for $0\le i\le3$ give $\deg g\le8$ for the
+reduced polynomial. The line cap excludes affine $g$.
+For degrees $3,4,5,6$, the tests $g^4,g^3,t^2g^2,g^2$ respectively
+give polynomials of degree exactly twelve, whose sums are nonzero.
+For degree seven or eight, scale to be monic, translate $t$ to remove
+the subleading term, and subtract an affine function from $g$.
+These affine changes preserve all the hypotheses. For degree seven the
+three square tests $\sum t^ig^2=0$ ($0\le i\le2$) successively kill
+the coefficients at degrees $5,4,3$ in $g$, leaving $g=t^7+bt^2$.
+Then $\sum t g^3=-3b^2$ forces $b=0$, and $t^7=t$ at zero and the
+six nonzero squares.
+
+For degree eight write $g=t^8+bt^6+ct^5+Dt^4+et^3+ht^2$.
+The three square tests give $D=-b^2/2$, $e=-bc$, $h=(b^3-c^2)/2$.
+Taking the coefficients at positive multiples of twelve in $tg^3,g^3$
+now gives
+\[
+ b^2c(10c^2-7b^3)=0,\qquad
+ 8-7b^6+60b^3c^2-6c^4=0 .
+\]
+If $b=0$ this requires $c^4=10$, outside $\{0,1,3,9\}$.
+If $c=0$ it requires $b^6=3$. Otherwise $c^2=2b^3$ and $b^6=4$.
+The last two conditions are impossible since $b^6\in\{0,1,-1\}$.
+\end{proof}
+
+At $k=4$, Theorem~\ref{thm:degree} and Lemma~\ref{lem:momentdegree}
+give $8\le d_X,d_Y\le10$. Since $2k-2=6$, at most one normal per
+member is full. We have $M/26=18$ and $T/26=330$.
+Linear residue profiles have mass at least $78$. For a quadratic,
+a translation and input dilation reduce the leading coefficient to
+$1$ or $2$. If $c$ is its centered constant, the least-residue mass
+is $[c]_{13}+2\sum_{u\in R_a}[u+c]_{13}$, where $R_a$ is $a$ times
+the set of six nonzero squares (cf.\ Wang \cite[Lemma~4.1 and
+Section~5]{Wang}, where the same mass-$52$ quadratic residue sums
+appear and four special directions are excluded for a $52$-point planar
+set). For $c=0,\ldots,12$ the masses divided by $13$ are
+\[
+\begin{array}{c|rrrrrrrrrrrrr}
+a=1&6&5&6&5&4&5&6&7&8&7&6&7&6\\
+a=2&6&7&6&7&8&7&6&5&4&5&6&5&6
+\end{array}
+\]
+At mass $52$ one thus has $c=4$ or $8$ respectively, with no lifts.
+Squaring the deviations from four gives $(E,\text{class})=(4,+)$
+or $(6,-)$. A nonfull injective pencil consisting only of
+quadratics would partition $18$ as $6+6+6$ or $4+4+4+6$. Both
+violate the preceding binary-square tests. A nonfull injective pencil
+with a higher-degree term has at least five unbalanced profiles by
+Lemma~\ref{lem:pencilpoly}. At $d=10$ there is no full normal by
+Proposition~\ref{prop:fullnormals} ($10>3+6$), so this excludes
+degree ten.
+
+Suppose $Y$ has one full normal $u$. Choose a direction missing from
+$D(Y)$ in the orientation of its four layers, possible by
+\eqref{eq:zeros} and blocking of $B_X$. All layers can be written
+$(x,g_i(x),z_i)$. Multiplication by the three other layer equations
+shows that each graph annihilates all moments through degree
+$d_Y-4\ge4$. Its line cap is four, so Lemma~\ref{lem:graph13} gives
+$g_i=a_ix^2+b_ix+c_i$, $a_i\ne0$. The $y^6$ moment gives
+$\sum_i\chi(a_i)=0$ in $\F_{13}$, hence two signs of each kind.
+At a normal $y+sx+tz$ completing squares gives the integer profile
+$4+\sum_i\epsilon_i\chi(H-h_i)$ at level $H$, where
+$\epsilon_i=\chi(a_i)$ and $h_i$ are the critical values. The reduced
+degree is at most four. The coefficient of $H^5$ gives
+$\sum_i\epsilon_i h_i=0$. If a positive and a negative height agree,
+the other two agree as well. Otherwise the two pairs are disjoint and
+at most one pair can be repeated. The identity
+$\sum_H\chi(H-a)\chi(H-b)=13\one_{a=b}-1$ follows for $a\ne b$ from
+the bijection $H\mapsto(H-a)/(H-b)$ away from $b$, and for $a=b$
+by counting the twelve nonzero terms. Grouping signs at equal
+heights gives energy $0,52$, or $78$. Normals $sx+tz$ with $s\ne0$
+are balanced. It follows that
+$U_Y\le18^2+3(330-18)=1260$, so $|D(Y)|\ge97$ and $b_X\le86$.
+On the other hand every pencil for $X$ indexed by $B_Y$ has at least
+five unbalanced normals, except those containing its possible full
+normal. Such exceptional pencils have total $w_Y$-weight one, by
+\eqref{eq:energy} at that full normal. They still have one unbalanced
+normal. Thus $b_X\ge5(55/3)-4>87$ by \eqref{eq:weighted}.
+This excludes full normals on both sides.
+
+All injective pencils now have at least five positive weights, so
+$b_X,b_Y\ge\lceil5(55/3)\rceil=92$. If $d_Y=9$, all weights there
+are at least three when positive by Lemma~\ref{lem:local}, and at most
+six by the pencil sum $18$. On $[3,6]$, $E^2\le9E-18$, whence
+$U_Y\le9\cdot330-18\cdot92=1314$. Consequently $|D(Y)|\ge93$,
+$b_X\le90<92$. At $(8,8)$ a pencil with a quartic has at least six
+positive terms of weight at least two, and one with only lower degrees
+has positive terms of weight at least three (degree at most three gives
+local index at least nine). Thus every positive weight is at most eight.
+An ordinary pencil has at least six terms, a factor pencil at least five.
+Its possible loss in \eqref{eq:weighted} is at most $8/18$ per factor.
+This gives $b_X,b_Y\ge\lceil6(55/3)-8(8/18)\rceil=107$.
+Now $E^2\le10E-16$ on $[2,8]$, so $U_Y\le3300-16\cdot107=1588$ and
+$b_X\le183-\lceil135252/(1588+144)\rceil=104$. This excludes size $52$.
+
+\section{Thirty-nine points}\label{sec:39}
+
+At $k=3$, the first moment degrees are between six and ten by
+Theorem~\ref{thm:degree} and Lemma~\ref{lem:momentdegree}.
+Here $M/26=15$, $T/26=249$, and $f_S\le1$ since $d_S>2k-2$.
+A variance estimate alone allows both degrees six and seven. At degree six we will force a pencil containing just two chord
+directions. At degree seven we must also treat the possibility of at
+least three directions in every pencil.
+
+\subsection{Cubic profiles and quartic pencils}
+
+We record the center calculation used in several different pencils
+(extending the reciprocal-derivative coefficient formula of
+\cite[Lemma~8.4]{FergusonIosevich} to multisets and arbitrary odd primes).
+Suppose exactly $r+2$ profiles are nonconstant and their maximum degree
+is $r\ge2$. Choose coordinates $L_i=x+s_i y$ on the quotient plane
+with all these slopes finite. In grade $j>0$, \eqref{eq:pencil} becomes
+\begin{equation}\label{eq:vand}
+              \sum_i a_{ij}s_i^h=0\qquad (0\le h\le j),
+              \qquad a_{ij}=[t^j]n_i .
+\end{equation}
+Let $G(z)=\prod_i(z-s_i)$ and $w_i=1/G'(s_i)$. Lagrange interpolation
+and the ranks of the two Vandermonde matrices give
+$a_{ir}=\lambda w_i$, $\lambda\ne0$, and
+$a_{i,r-1}=w_i(\mu+\nu s_i)$. In particular every one has degree $r$,
+and the centers $-a_{i,r-1}/(r a_{ir})$ are all attained at one
+quotient point. This proof works also for repeated projected points.
+
+Formula~\eqref{eq:liftenergy} gives no nonconstant profile of mass $39$
+in degrees one or two. For cubics the only centered profiles are
+$at^3+c$, with $c=3$ for $a=2,3,10,11$ and $c=9$ for $a=4,6,7,9$.
+Enumerating $(a,b,c)\in\F_{13}^\times\times\F_{13}^2$ under the
+test $\sum_t[at^3+bt+c]_{13}\le39$ gives precisely these eight, each
+with equality.
+Each has $E=3$. With no full normal in a pencil there must be at least
+six unbalanced normals. If there were fewer, the maximum degree would
+be at most three, so there would have to be five cubics by
+Lemma~\ref{lem:pencilpoly}. At their common center the sum of the
+fourteen counts is $42+6j$, $0\le j\le5$, never divisible by $13$
+as required by \eqref{eq:pencil}. Equivalently every pencil with no
+full normal has at most eight balanced normals.
+
+Degree ten is impossible by existence of a nonconstant profile.
+Degree nine allows no full normal since $9>k-1+6$. An injective
+pencil would consist of five cubics of weight three, just excluded.
+For $d_Y\ge7$, a full normal of $Y$ would give three layers which
+are graphs of quadratics by Section~\ref{sub:graph}, since $d_Y-3\ge4$.
+The $y^6$ moment would require three signs in $\{1,-1\}$ to sum to
+zero modulo thirteen. Hence $f_Y=0$ throughout this range.
+
+Suppose $d_Y=8$. The positive nonfull weights in degrees at most four
+are $2,3,4,5,6$ by \eqref{eq:liftenergy}. On each injective pencil
+there are at least six positive terms and their sum is $15$. The only
+partitions are
+\[
+ A=(5,2^5),\quad B=(4,3,2^4),\quad C=(3^3,2^3),\quad D=(3,2^6),
+\]
+where superscripts denote multiplicities. Thus $2\le E_Y\le5$ on
+$B_Y$, $b_Y\ge\lceil6\cdot249/15\rceil=100$, and
+$U_Y\le7\cdot249-10\cdot100=743$. Formula~\eqref{eq:threebounds}
+gives $b_X\le116$. If $d_X=6$, every nonfactor of $F_X$ has $r_X\ge8$
+and every factor has $r_X\ge1$, whence \eqref{eq:weighted} gives
+$b_X\ge8(249/15)-7\cdot6(5/15)>118$.
+
+For $d_X\ge7$ all $E_X$ are integers by Lemma~\ref{lem:local}.
+Write $A',B',C',D'$ for the sums of $E_X(v)$ over $v\in B_X$ whose
+$Y$-pencils have the four respective types. If $n_i$ counts the
+weight-$i$ normals of $Y$, reversing incidences gives
+\[
+ \begin{gathered}
+ A'=15n_5,\quad B'=15n_4,\quad
+ 6\cdot249+D'=15b_Y,\\
+ A'+B'+C'+D'=249 .
+ \end{gathered}
+\]
+For example every $u\in B_Y$ has total $X$-weight $15$ on $K_u$.
+Thus $C'\equiv3\bmod15$ and a type $C$ pencil exists. Its six
+nonconstant profiles have to be quartics. Indeed a wholly cubic
+pencil of sum $15$ has five terms, and a nonzero dependence among
+fourth powers needs at least six. Translate to the common center. Write the profiles
+as $a_i t^4+b_i t^2+c_it+h_i$. No zero lifts to thirteen, since its
+single energy contribution would be $100>78$.
+
+Here is the full finite test for type $C$. The $12\cdot13^3=26{,}364$
+centered quartics yield $15$ of mass $39$ and energy $52$, and six
+of that mass and energy $78$. Normalize three forms by projectivity
+to slopes $\infty,0,1$ (changing a representative rescales its argument).
+Choose the other three from $2,\ldots,12$, choose which three positions
+have energy $52$, and choose $\lambda\ne0$. For the five finite slopes
+$s_i$, $G(z)=\prod(z-s_i)$, the leading coefficients are
+$-\lambda$ at infinity and $\lambda/G'(s_i)$ elsewhere. This is the
+unique fourth-power relation, by the degree-four Lagrange formula.
+The resulting $165\cdot20\cdot12=39{,}600$ choices give $60$ for which
+all six lists of quartics with the assigned energy and coefficient are
+nonempty. For every choice from these lists impose
+$\sum b_iL_i^2=\sum c_iL_i=0$. Then at each of the $169$ quotient
+points test $\sum_i n_i(L_i)\in\{15,28\}$, with $28$ occurring
+$39$ times. Indeed eight balanced profiles contribute $24$ and
+\eqref{eq:pencil} gives $39+13\one_{\rm image}$. No choice passes.
+This excludes degree eight. Both degrees now belong to $\{6,7\}$.
+
+\subsection{Parallel triples and the two-direction pencil}
+
+\begin{lemma}\label{lem:triples}
+Neither member is supported on thirteen parallel triples. Every
+projective line contains at least two directions of each member.
+If $d_X=6$, some projective line contains exactly two directions of $Y$.
+If $d_X=7$ and all lines contain at least three, then at least $32$
+contain exactly three, and two of these meet in $D(Y)$.
+\end{lemma}
+\begin{proof}
+Suppose $Y$ consists of triples in direction $v$. Its thirteen quotient
+points have line cap four by the plane cap. Since $D(X)$ meets $K_v$,
+they admit an injective scalar functional $t$ (balance on $Y$ means
+one base per value). Write the bases as $(t,g(t))$. Their moments through
+degree five vanish since each has multiplicity three in $Y$.
+The sums $\sum t^ig(t)=0$ for $0\le i\le4$ give $\deg g\le7$.
+As in Lemma~\ref{lem:graph13}, the tests $g^4,g^3,t^2g^2,g^2$
+exclude degrees $3,4,5,6$. Degrees zero and one violate the plane cap.
+In degree seven \emph{first} scale $g$ to be monic and translate $t$
+to kill its $t^6$ coefficient. Both operations preserve the moment
+conditions. Write $g=t^7+a_5t^5+\cdots+a_0$. Only after this
+normalization apply $\sum t^ig^2=0$, $0\le i\le3$. The coefficients
+in degrees $12,11,10,9$ of the reduced square are
+\[
+  2a_5,\quad 2a_4,\quad 2a_3+a_5^2,\quad 2a_2+2a_5a_4 .
+\]
+Reduction of $t^{14}$ to $t^2$ and $t^{13}$ to $t$ leaves those
+coefficients unchanged. Thus
+$g=t^7+\alpha t+\beta$, putting seven bases on one line.
+
+For the remaining degree two put $Y$ on the cylinder $y=t^2$ with
+third coordinate along $v$. On $K_v$ the only balanced functional of
+$Y$ is $w=[t]$, since any $at+bt^2$ with $b\ne0$ repeats a value.
+Thus every $X$-section parallel to $v^\perp$ has at most three points
+and is collinear in direction $w$ if it has two or more. Averaging
+forces thirteen $w$-parallel triples. Their thirteen quotient bases
+are noncollinear and determine at least eight directions by
+Lemma~\ref{lem:slopes}. For each such base direction take a lift $u_0$.
+Every coefficient of $r^i$, $i\ge2$, in $F_Y(u_0+rw)$ is a sum on
+$Y$ of degree-$d_Y$ terms containing $t^2=y$. Substitution lowers
+their total degree, making this coefficient zero. Thus the restriction
+has degree at most one in $r$. Two triples above the base direction
+give at least two different chord lifts, by moving one endpoint.
+The restriction vanishes identically. This forces eight distinct
+line factors of $F_Y$, of degree at most seven, eliminating the
+parabolic cylinder directly.
+
+A pencil with at most one chord direction would force thirteen
+parallel triples by the line cap and the sum $39$. Finally a full
+normal of $X$ gives a pencil with at most two directions by
+Lemma~\ref{lem:minor}. If $f_X=0$ and every $q_K=|D(Y)\cap K|$
+were at least three, we would have $3\le q_K\le8$ and, at $d_X=6$,
+at most six exceptions to $q_K\le6$. Equation~\eqref{eq:inc} gives
+\[
+ n^2-113n+3294\le6(8-3)(8-6)=60,\qquad
+ \min_{n\in\mathbb R}(n^2-113n+3294)=407/4.
+\]
+This is impossible. In the degree-seven alternative, $f_X=0$ and
+$3\le q_K\le8$. For $(a,b_0)=(4,7)$ the integer sum in
+\eqref{eq:inc} is at least $\lceil615/4\rceil=154$. Only $q_K=3,8$
+contribute positively, each contributing four, and at most seven
+lines have $q_K=8$. At least $\lceil154/4\rceil-7=32$ lines therefore
+have three directions. Their $96$ or more incidences exceed the
+$13\cdot7+1=92$ possible zeros of $F_X$.
+\end{proof}
+
+\subsection{The quotient grid and the lift}
+
+Suppose $K_0$ has exactly two chord directions of $Y$. A triangle would
+have three directions. Each parallel section thus has at most three
+points, and averaging makes each a collinear triple. Both directions
+occur. Denote the majority by $v$ and the other by $w$. Let $t$ label
+the parallel planes. In the quotient along $v$ there are $r\ge7$
+rows of weight three concentrated in one cell and $h=13-r$ rows
+with three distinct points. By Lemma~\ref{lem:triples}, $D(X)$ meets
+$K_v$ in at least two points, so there is a balanced coordinate $z$
+independent of $t$. Since $v,w$ span $\ker t$, one has $z(w)\ne0$.
+Every $z$-column has mass three. The heavy rows occupy distinct columns
+exclusively. If $R,C$ are the remaining row and column sets then
+\begin{equation}\label{eq:grid}
+ m(t,z)=\one_E(t,z)+3\one_{\{(a,\sigma(a)):a\in R^c\}}(t,z),
+ \qquad E\subset R\times C,\quad \sigma:R^c\longrightarrow C^c .
+\end{equation}
+Here $\sigma$ is a bijection and $E$ is a simple bipartite graph,
+three-regular in both parts. In particular $h=|R|=|C|$ lies between
+three and six.
+
+For $d=6,7$, let $T_d(B)=(\sum_B t^iz^j)_{i,j\ge1,\ i+j<d}$
+in $\F_{13}$. The necessary mixed moments for the projection are exactly
+\[
+                       T_d(E)=-3T_d(\operatorname{graph}\sigma).
+\]
+There are ten coordinates at $d=6$ and five additional ones at $d=7$.
+The marginals already supply the pure moments. Independent affine
+changes of $t,z$ extend to ambient coordinate changes and preserve
+total degree, the diagonal plane counts, and the lift equations below.
+Thus $R,C$ may each be represented modulo the $156$ affine
+permutations of the field. They are ordered for the lift.
+
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$h$ & Orbits $o_h$ & Graphs $g_h$ & Bijections & $d\ge6$ & $d\ge7$
+ & After plane cap\\
+\midrule
+3 &3&1&$3{,}628{,}800$&0&0&0\\
+4 &7&24&$362{,}880$&0&0&0\\
+5 &10&$2{,}040$&$40{,}320$&0&0&0\\
+6 &14&$297{,}200$&$5{,}040$&202&0&41\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For clarity, enumerate $h$-subsets, retaining one representative of
+each affine orbit. Grow a graph one row at a time by choosing three
+distinct columns, discarding a choice if a column count exceeds three
+or cannot reach three with the remaining rows. The terminal row
+sequences give the labeled graphs in the table. Generate all permutations
+of the complementary columns. For each ordered pair of representatives
+match the two lists by their ten moment residues, retaining multiplicities.
+One implementation matches first on $(i,j)=(1,1),(2,1),(1,2),(3,1),(2,2)$
+and checks all moments through degree five on each match, then all
+through degree six. Another uses a lossless ten-digit base-$13$ key over
+unordered pairs $(R,C)$, reconstructing off-diagonal ordered counts by
+transposition and splitting $h=3$ via meet-in-the-middle (nominal
+$65{,}999{,}118$ unordered input records before splitting). Over all
+ordered representative pairs the input count is
+$\sum_h o_h^2(g_h+(13-h)!)=113{,}916{,}545$, and their products
+represent $\sum_h o_h^2g_h(13-h)!=302{,}270{,}734{,}080$ candidates.
+For each of the $202$ ordered matches check all $13$ levels of
+$t+\lambda z$ at every $\lambda\ne0$ for mass at most $13$, giving $41$.
+In particular no projection with $d_Y=7$ survives even the moment test.
+
+The remaining projections all have six light rows and seven heavy rows.
+Choose a third coordinate $s$ nonzero on $v$, then replace it by
+$s-s(w)z/z(w)$ to make it constant on each light triple. Let $c_t$ be
+that height in a light row and $u_t$ the \emph{sum} of the three heights
+in a heavy row. Translate $s$ so $c_{t_0}=0$ at the first light row.
+The moment equations with exponent one in $s$ become
+\begin{equation}\label{eq:shear}
+ \sum_{t\in R^c} t^i\sigma(t)^j u_t+
+ \sum_{t\in R} t^i c_t\sum_{z:(t,z)\in E}z^j=0
+                 \qquad (i,j\ge0,\ i+j\le4).
+\end{equation}
+Add the coordinate-fixing equation to these fifteen rows. Over
+$\F_{13}$ all $41$ resulting $16$-by-$13$ matrices have rank $12$
+by ordinary pivot elimination. The vector with entries $3(t-t_0)$
+in heavy rows and $t-t_0$ in light rows is nonzero and belongs to the
+kernel by the projected moments. This determines the whole kernel.
+Consequently all $18$ light points satisfy $s=\lambda(t-t_0)$ for the
+same $\lambda$, contradicting the plane cap. Taking the degree-six
+member as $X$ when one exists, this excludes $(6,6)$, $(6,7)$, and
+every two-direction pencil at $(7,7)$.
+
+\subsection{The last degree pair}
+
+We are left with $(7,7)$ and at least three chord directions per pencil
+on each side. Lemma~\ref{lem:minor} excludes full normals. Thus every
+pencil has at most eight balanced normals and at most eight directions
+of the partner. We describe two small finite tables that distinguish
+pencils attaining eight from the others.
+
+In $\F_{13}^2$ with line cap three, allowed sets of seven directions
+give maximum size seven in each of the five projective orbits. For
+eight directions the five maxima, as a multiset, are $8,8,9,9,9$.
+Here and below the following exhaustive planar enumeration computes
+these bounds. Generate all subsets of the fourteen directions of the
+specified size, modulo the $2184$ invertible binary matrices up to
+scalar. The projectivities lift to linear maps on affine points.
+Translate a selected point to $0$. Keep the other points in allowed
+directions from $0$, joining two when their difference is allowed.
+Extend the clique of chosen points one vertex at a time, keeping the
+counts on each of the $14\cdot13$ affine lines and removing further
+vertices on a saturated line. Branching on inclusion and deletion
+covers every feasible subset. For an upper bound during branching one
+may greedily color the candidate graph into independent classes.
+Each prefix in color order admits a clique of size at most the number
+of colors in that prefix. This computes maxima for \emph{allowed} directions,
+and smaller allowed sets can be extended to seven.
+
+The next table gives the least peak plane count of a mass-$39$
+profile at each exact degree and positive weight $E$, using
+\eqref{eq:liftenergy}. A lift has peak thirteen. Dashes indicate empty
+classes. All positive weights are displayed.
+\begin{center}\small
+\begin{tabular}{rcccccccc}
+\toprule
+Degree $\backslash\,E$&1&2&3&4&5&6&7&8\\
+\midrule
+1 or 2 &--&--&--&--&--&--&--&--\\
+3 &--&--&6&--&--&--&--&--\\
+4 &--&7&7&7&8&13&--&--\\
+5 &5&6&7&8&8&9&10&11\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a normal $u$, the plane sections of $S$ have chords in
+$D(S)\cap K_u$. Their peaks are at most nine globally and at most
+seven if $|D(S)\cap K_u|\le7$. In particular the complete accounting is
+\begin{equation}\label{eq:zeroenergy}
+  E_S(u)=0\quad(u\in Z_S),\qquad
+  E_S(u)\in\{1,2,3,4,5,6\}\quad(u\in B_S).
+\end{equation}
+A weight five or six requires eight allowed directions, as does weight
+four in exact degree five. At weight four in degree four,
+$F_S(u)=-[t^5]n_{S,u}(t)=0$.
+
+Write $l_S$ for the number of distinct rational linear factors of $F_S$,
+and $G_S=\{u:F_S(u)\ne0\}\subset B_S$. From \eqref{eq:weighted},
+\[
+              15b_X\ge1743-6l_X,\qquad
+              15|G_Y|\ge1743-42l_Y .
+\]
+Indeed $15b_X=\sum E_Y(u)r_X(u)$, with $r_X\ge7$ off the factors and
+$r_X\ge6$ on them. The total weight is $249$ and each exceptional weight
+is at most six. For the second formula sum the exact pencil weight
+$15$ over $G_Y$, obtaining
+$\sum_v E_X(v)|K_v\cap G_Y|$. Off at most $l_Y$ lines the latter
+intersection has size at least seven, and each exception loses at most
+$42$. These arguments are symmetric.
+
+To bound $U_Y$, partition $B_Y$ into $A_1$ where $|D(Y)\cap K_u|=8$,
+and the remaining points $A_2$ outside $G_Y$, $A_3$ inside $G_Y$.
+The eight zeros on a line in $A_1$ force a factor of $F_X$, so
+$|A_1|\le l_X$. On $A_2$ the peak bound and table give $E\le4$.
+On $A_3$ the profile is quintic by \eqref{eq:coeff}, so $E\le3$.
+Accordingly $E^2-4E+3$ is at most $15,3,0$ on the respective classes.
+Since $b_Y-|A_2|\ge|G_Y|$, summing over $B_Y$ and using
+\eqref{eq:zeroenergy} on its complement gives
+\begin{equation}\label{eq:UY}
+               U_Y\le996-3|G_Y|+15l_X .
+\end{equation}
+
+Interchange sides to have $l_X\le l_Y$. For $l_Y=4,5,6,7$ the
+factor lines contain at most $8l_Y$ directions of $X$. After removing
+all their multiplicities the residual degree is zero or at least two.
+A nonconstant residual of degree $s$ has at most $1+14(s-1)$ rational
+zeros by counting through a zero. Thus the respective upper bounds on
+$|D(X)|$ are $61,55,48,56$. The finish has three cases.
+\begin{enumerate}
+\item If $l_Y\le3$, then $|G_Y|\ge108$, $U_Y\le717$, and
+$|D(Y)|\ge\lceil42237/(717-108)\rceil=70$. But $b_X\ge115$ gives
+$|D(Y)|\le68$.
+\item If $l_Y=4$, then $|G_X|\ge105$, $U_X\le741$, and
+$|D(X)|\ge\lceil42237/(741-108)\rceil=67>61$.
+\item If $5\le l_Y\le7$, then $|G_X|\ge97$, $U_X\le810$, and
+$|D(X)|\ge\lceil42237/(810-108)\rceil=61>56$.
+\end{enumerate}
+This completes the exclusion at size $39$.
+
+\section{Twenty-six points and completion of the tiling theorem}\label{sec:26}
+
+The argument at size $26$ starts again with character orthogonality.
+By \eqref{eq:zeros} every line lies in a balanced plane and hence
+has at most two selected points. Both members are therefore caps. In particular pairs in any one direction form a matching.
+This permits a sequence of improvements of the plane cap which would
+give too little information at higher multipliers.
+
+\begin{lemma}[Two layers at size $2p$]\label{lem:twolayers}
+For any odd prime, neither member of an intermediate spectral pair
+of size $2p$ has a $p$-point plane section. In particular neither
+member has a full normal.
+\end{lemma}
+\begin{proof}
+This extends the $p=11$ exclusion of \cite[Lemma~9.1]{FergusonIosevich}
+to every odd prime (see also \cite{Pullagurla}). A $p$-point plane section of $X$ determines at least $p$ directions,
+since each accounts for at most $(p-1)/2$ of its $\binom p2$ pairs.
+Thus $Y$ has $p$ balanced normals on one projective line, and cannot
+have $p+1$ there by \eqref{eq:pencil}. The remaining profile on this
+line is zero modulo $p$ at every level, by the same identity, so $Y$
+occupies two $p$-point layers. Apply the argument in reverse to get
+two such layers of $X$, of normal $u$ say. Choose a functional $w$
+noninjective on one of its layers. The sum at $w+ju$ is
+$a_1\zeta^{jc_1}+a_2\zeta^{jc_2}$ with $a_1\ne0$ and $c_1\ne c_2$.
+It vanishes at at most one $j$, and $u$ itself is unbalanced.
+Thus $D(Y)$ has at most one direction in the orientation
+$\PP\langle w,u\rangle$. Each of the $p$ parallel sections of $Y$
+has size at most two by the line cap, hence exactly two, all pairs
+parallel. These pairs cannot lie within the two full layers of $Y$,
+each of odd size. Orient them from the first layer to the second.
+Their common direction and layer displacement determine a single
+difference vector $v$. Thus $Y=A\sqcup(A+v)$, $|A|=p$.
+The factor $1+\zeta^{\xi(v)}$ in its Fourier sum is always nonzero.
+The $2p$ characters from $X$ would therefore already be orthogonal
+on $A$, of dimension $p$. This contradiction proves the lemma.
+\end{proof}
+
+Specialize to $p=13$. The plane cap is initially thirteen by
+\eqref{eq:pencil} and the direction argument of Section~\ref{sec:geometry}.
+Every unbalanced profile is now nonconstant modulo $13$. The
+univariate tests \eqref{eq:liftenergy} at mass $26$ give no profiles of
+degrees $1,2,3$, even allowing lifts. With cap seven every quartic has
+$e=52$ and every centered quintic has constant term $2$. These last
+two tests enumerate $at^j+\sum_{i=0}^{j-2}c_i t^i$, $a\ne0$,
+$j=4,5$, keeping $\sum_t[n_t]_{13}=26$ and $\max_t[n_t]_{13}\le7$.
+
+By Lemma~\ref{lem:pencilpoly} at least six normals in every pencil are
+unbalanced, so no plane section can use more than eight chord
+directions. The planar orbit calculation of Section~\ref{sec:39}
+with line cap two gives the following maxima. Entries in a row are
+listed as a multiset, one per orbit.
+\begin{center}
+\begin{tabular}{rcl}
+\toprule
+Allowed directions & Orbits & Maximum arc sizes\\
+\midrule
+5 &3& $4,4,4$\\
+6 &5& $4,4,4,4,6$\\
+7 &5& $5,5,6,6,7$\\
+8 &5& $5,6,6,6,7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the plane cap is now seven, on both sides.
+The unique six-direction orbit admitting five points contains
+$\{0,1,2,3,5,11\}$ with representatives $(1,s)$ and $(0,1)$ at
+infinity. This orbit identification is obtained by taking the minimum
+bit mask under all projectivities for both sets of directions.
+
+For $v\in B_Y$ the projection of $X$ along $v$ is injective, and its
+pencil has energy $M=286$ by \eqref{eq:energy}. Suppose at least seven
+normals there were balanced. The number $b$ of unbalanced normals is
+then six or seven. If their maximum degree is at most four, all are
+quartics and their total energy $52b$ differs from $286$. Otherwise
+$b=7$ and all seven profiles are quintics, by \eqref{eq:vand}. Their
+centers are attained at one quotient point by the common-center
+calculation. All fourteen profiles there take value two, which would
+give $28=26+13m(z)$ in \eqref{eq:pencil}. Thus every such pencil has
+at most six balanced normals. A plane containing seven points of $Y$
+has normal in $B_Y$ and supplies at least seven directions on its
+orientation, since at most three of its $21$ pairs have the same
+direction. This contradicts the pencil conclusion for $X$. The plane
+cap is now six by symmetry.
+
+Suppose a plane contains at least five points of $Y$. Its normal
+$v\in B_Y$ gives a pencil of $X$ with at most six balanced normals.
+The orbit table forces exactly six directions of the section, in the
+unique orbit above, so these are exactly the balanced normals.
+We may change quotient coordinates by any projectivity on its forms.
+Inverting slopes in the displayed representative makes the balanced
+parameters $\{\infty,1,6,7,8,9\}$. The eight unbalanced forms can
+therefore be taken as $x+s_i y$ with
+\[
+                    (s_i)=(0,2,3,4,5,10,11,12).
+\]
+By Lemma~\ref{lem:pencilpoly} their degrees are at most six. Their
+integer values lie in $[0,6]$, their masses are $26$, and their energies
+sum to $286$. We give the finite exclusion of this pencil.
+
+Enumerate the $7^7=823{,}543$ possible profile values at $0,\ldots,6$.
+Interpolate the unique polynomial of degree at most six. Equivalently,
+extend its values by the vanishing seventh forward difference,
+\[
+ v_{t+7}=\sum_{j=0}^6(-1)^j\binom7j v_{t+j}\pmod {13}
+                       \qquad(0\le t<6).
+\]
+Reject values above six, wrong mass, and the constant. This gives
+$0,0,0,117,468,2912$ profiles in exact degrees $1,\ldots,6$.
+For each possible maximum $d=4,5,6$, initialize each of the eight
+lists with profiles of degrees at most $d$. Descend in $j$ from $d$
+to $2$. Group each list by its coefficient of $t^j$. Choose coefficients
+on $7-j$ slopes and solve \eqref{eq:vand} for the remaining $j+1$
+using their invertible Vandermonde matrix. Retain only the compatible
+groups, and reject a branch if the sum of the individual minimum or
+maximum energies excludes $286$. At the first grade require a nonzero
+coefficient, which forces at least $d+2$ by Vandermonde independence.
+A translation of the quotient plane simultaneously centers the first
+two nonzero top-degree profiles since their forms are independent.
+Impose these two zero subleading coefficients before descending.
+After the energy test, the numbers of branches entering the successive
+grades $d,d-1,\ldots,1$ are
+\[
+\begin{array}{c|l}
+ d&\text{branches by grade}\\ \hline
+ 4&0,\ 0,\ 0,\ 0\\
+ 5&1,\ 168,\ 1512,\ 144,\ 0\\
+ 6&1,\ 8,\ 8,\ 906,\ 60,\ 0 .
+\end{array}
+\]
+The quartic-only case already costs $8\cdot52>286$.
+Every permissible pencil is represented by this recursion, so no plane
+contains five points. This proves the plane cap four.
+
+Finally, a chord of $Y$ has $24$ exterior points to accommodate in
+its fourteen planes, at most two new points per plane. At most two
+of these planes can be balanced. Each balanced normal accounts for
+thirteen unordered pairs, whence
+\begin{equation}\label{eq:50}
+                |D(X)|\le |Z_Y|\le 2\binom{26}{2}/13=50 .
+\end{equation}
+For a normal $u$ of $X$, write $a_i$ for the number of its levels of
+occupancy $i$ and $\sigma_u=a_4-a_0$. All triples of $X$ are
+noncollinear, hence each lies in exactly one affine plane. With
+$x=n_t-2$, the identities
+$\sum_t(x^3-x)=6\sigma_u$ and $6\binom {n_t}3=x^3+3x^2+2x$ give
+\[
+             T=4342,\qquad
+             \sum_u\sigma_u=\binom{26}{3}-T/2=429 .
+\]
+For the $104$ feasible histograms,
+$e_u^2\le50e_u-150\sigma_u$. One exact integer test is to loop over
+$0\le a_0,a_1,a_2,a_3\le13$, put $a_4=13-\sum_{i<4}a_i$, and keep
+$a_4\ge0$, $\sum i a_i=26$. Substitute
+$e_u=4(a_0+a_4)+a_1+a_3$ in the inequality. Thus
+$V_X\le50\cdot4342-150\cdot429=152750$. Squaring \eqref{eq:energy}
+now gives
+\[
+  169\sum_v C_X(v)^2
+   \le13V_X+4342^2-183\cdot286^2-2\cdot286\cdot13\cdot650 .
+\]
+By integrality $\sum C_X^2\le6134$. Cauchy--Schwarz gives
+$|D(X)|\ge\lceil650^2/6134\rceil=69$, contrary to \eqref{eq:50}.
+All $k=2,\ldots,12$ have now been excluded. The boundary argument
+completes the proof of Theorem~\ref{thm:fuglede}.
+
+\section{Reduction of affine quadrics to the elliptic surface}\label{sec:classification}
+
+We return to an arbitrary odd prime. The classification of non-elliptic
+affine quadrics below was obtained in \cite{WuPeng}; we present a
+complete self-contained proof here so that Theorem~\ref{thm:quadric}
+does not depend on external preprints. The plane and line caps almost
+classify the possibilities by themselves. On the split quadric,
+tangent planes restrict the directions of the spectrum. On the
+parabolic cylinder, slopes of a graph in the spectrum force too many
+zeros of a binary moment form.
+
+We recall the elementary normal forms used below. Homogenize an
+affine quadratic, in its actual degree, in $\PP^3$. Diagonalization
+over $\F_p$ splits the radical from its nonsingular part. A ternary
+nonsingular form is isotropic because the two value sets
+$\{ax^2\}$ and $\{-c-by^2\}$ in $ax^2+by^2=-c$ have size $(p+1)/2$
+each and therefore meet. An isotropic vector
+and a vector pairing nontrivially with it split off a hyperbolic plane,
+by adding a multiple of the first vector to make the second isotropic.
+Thus a smooth quadric has either two hyperbolic planes or a hyperbolic
+plane and an anisotropic binary part. In the former case its equation
+is the determinant of a $2$-by-$2$ matrix and its points are the
+rank-one matrices, parametrized by $\PP^1\times\PP^1$. In the latter
+case it has no rational line. Indeed a two-dimensional totally
+isotropic subspace in a nonsingular four-space would give two
+hyperbolic planes. To see this, take a basis $e_1,e_2$ of that
+subspace and choose $f_1,f_2$ with $B(e_i,f_j)=\delta_{ij}$ for the
+polar pairing $B$. Replacing $f_i$ by
+$f_i-\tfrac12\sum_j B(f_i,f_j)e_j$ makes the span of the two new
+vectors totally isotropic as well.
+A rank-three quadric is a cone over a smooth plane conic. A smooth
+conic has $p+1$ points by intersecting with the lines through one
+rational point, counting its tangent once. Rank at most two gives
+planes over the algebraic closure, with conjugate planes having
+rational points only on their intersection. Linear equations are excluded by
+the plane cap.
+
+\subsection{The upper half}
+
+\begin{proposition}\label{prop:upperhalf}
+A quadric cannot contain an intermediate spectral set at
+$k\ge(p+1)/2$.
+\end{proposition}
+\begin{proof}
+The line cap gives $g=p-k\ge2$, hence $k\ge3$ in this range.
+Two planes hold at most $2p$ points. If an irreducible quadric contains
+a rational line, each of the $p+1$ planes through that line contributes
+at most one residual line. These at most $p+2$ lines can hold at most
+$(p+2)g\le p(p+1)/2-1$ selected affine points.
+
+It remains to consider a smooth quadric without rational lines. Every
+tangent plane meets it in just its point of tangency, since a second
+point there would give a line on the quadric. Counting the nontangent
+lines through one rational point shows that it has $p^2+1$ projective
+points. The plane at infinity cuts a smooth conic or a single rational
+point, so its affine part $V_0$ has between $p^2-p$ and $p^2$ points.
+Choose $y\in V_0\setminus S$, possible since $k\le p-2$. The tangent
+plane at $y$ has a direction $v\in B_A$, where $A$ is a spectrum of
+$S$. If $q$ is the affine equation with top part $q_2$, then
+$q_2(v)\ne0$ since the tangent line in direction $v$ is not contained
+in the surface. Write $q(x+tv)=q(x)+tL_v(x)+t^2q_2(v)$.
+The involution $x\mapsto x-L_v(x)v/q_2(v)$ exchanges the two roots on
+a transverse line and fixes exactly the plane $L_v(x)=0$ on the
+quadric. There is at most one selected point per nonfixed orbit by
+\eqref{eq:zeros}. Its fixed plane contains at most $p$ selected points
+and has the unselected fixed point $y$. Hence
+$2|S|\le |V_0|+p-1<p(p+1)$.
+\end{proof}
+
+We may assume $p\ge7$ below. At $p=3$ the line cap is already
+impossible and at $p=5$ the lower-half multiplier $k=2$ would
+require $d\ge4$ and $d\le3$ by Theorem~\ref{thm:degree} and
+Lemma~\ref{lem:momentdegree}. Write $2\le k\le(p-1)/2$.
+
+\subsection{Smooth split quadrics and the elliptic paraboloid}
+
+In the rank-one matrix model a plane at infinity cuts either two ruling
+lines meeting at a point or a smooth conic. In the first case one may
+put that plane at a matrix entry equal to zero, giving the affine chart
+$z=xy$. Each of the two rulings partitions the surface into $p$ lines,
+so every line holds exactly $k$ selected points. Each normal with
+nonzero $z$-coefficient has a parallel tangent plane
+$z=ay+bx-ab$, cutting a row and a column. It contains $2k$ or $2k-1$
+selected points and cannot be balanced. All directions of the spectrum
+would then be in a single plane, violating its plane cap.
+
+In the second case the conic at infinity meets every row and column
+once. A nonsingular bilinear equation for that plane identifies its
+points with $P_i=(i,i)$ after a projectivity on one factor. Let $r_i,c_i$
+be the selected row and column counts, each at most $k$.
+Each list of deficits $k-r_i,k-c_i$ sums to $k$. Thus at least
+$p+1-2k\ge2$ indices $i$ are full in both counts. For any such $i$,
+blocking supplies a difference of the spectrum annihilating $P_i$.
+Its line at infinity through $P_i$ cannot be the tangent of the conic
+there, since the corresponding tangent plane at $P_i$ contains
+$r_i+c_i=2k$ affine selected points. Thus it is $P_iP_j$ with $j\ne i$.
+The tangent planes at $(i,j)$ and $(j,i)$ both have this line at
+infinity. Balance in each gives
+\[
+ r_i+c_j-\one_S(i,j)=r_j+c_i-\one_S(j,i)=k.
+\]
+Thus $r_j,c_j\le1$. A positive entry determines $i$ uniquely from
+the sole selected point of the row or column. Such a candidate
+$j$ consumes at least $2k-2$ of the total deficit $2k$.
+For $k\ge3$ there is at most one candidate, while for $k=2$ there
+are at most two, fewer than the $p-3$ full indices. It follows that
+some candidate has $r_j=c_j=0$. This uses the entire deficit, so all
+other $p$ indices are full. For each $i\ne j$ all spectral differences
+annihilating $P_i$ must now annihilate $P_j$ as well, in the unique
+direction dual to $P_iP_j$. Every $P_i$-level of the spectrum is
+collinear with at most $k$ points, hence has exactly $k$ by averaging.
+Through a fixed frequency, the resulting $p$ lines have distinct
+directions, all in its $P_j$-level. They supply $1+p(k-1)>p$ points
+in a plane.
+
+For the elliptic type a tangent plane at infinity gives a paraboloid
+$z=Q_2(x,y)$ with $Q_2$ nonsingular and anisotropic. Indeed choose the
+isotropic vector at tangency in a hyperbolic pair, whose complement
+is anisotropic, and dehomogenize. Every normal with nonzero
+$z$-coefficient has a parallel tangent plane by nonsingularity of
+$Q_2$, and this plane meets the surface in one point. The balanced normals again
+lie on one projective line, forcing the spectrum into a plane.
+
+\subsection{Singular surfaces and the cylinder}
+
+A union of at most two planes would require $k=2$ and a $p$-point
+section, excluded by Lemma~\ref{lem:twolayers}. For a cone with affine
+vertex $c\in S$, its $p+1$ generators hold at most
+$1+(p+1)(k-1)<kp$ points. If $c\notin S$, \eqref{eq:ray} and $e_A\le M$
+give at least $\lceil k(p-1)/(p-k)\rceil>k$ singleton lines through $c$.
+On the generators the total deficit from $k$ is just $k$, so at most
+$\lfloor k/(k-1)\rfloor\le k$ can be singletons.
+
+For a cone with vertex at infinity, project along the generators.
+The base is an affine part of a smooth plane conic. A base of $p-1$
+points has capacity $k(p-1)$. On an affine ellipse of $p+1$ points
+no nonzero linear functional assumes every field value. Indeed
+surjectivity would give at least $p-1$ singleton lines, each tangent,
+and in a parallel class there are at most two tangents. To see the latter
+bound, the tangent points lie on the polar line of the common point
+at infinity, and a line meets a smooth conic in at most two points.
+Yet the opposite direction set meets the projective line of functionals
+on this base, requiring a surjective projection.
+
+The remaining base is a parabola, which in affine coordinates gives
+$S=\{(t,t^2,s):s\in C_t\}$. This normal form follows by putting the
+unique point at infinity in a hyperbolic pair of its ternary conic.
+The line cap and the total size imply $|C_t|=k$ for every $t$.
+A generator chord forces $k$ frequencies at each last coordinate $w$.
+A difference $(\alpha,\beta,0)$ of two such frequencies must have
+$\beta=0$, since $\alpha t+\beta t^2$ for $\beta\ne0$ takes only
+$(p+1)/2$ values. The spectrum is therefore
+$\{(u,b(w),w):u\in B_w\}$ with $|B_w|=k$ and $b$ nonaffine by the
+plane cap. Since $P_{S,m}(0,1,0)=k\sum_t t^{p-1}=-k$, the first degree
+$d$ is at most $m$. On $S$, each degree-$d$ monomial containing $x^2$
+can replace it by $y$, reducing its degree and making its sum zero.
+Consequently $P_{S,d}(U,V,W)=U G_{d-1}(V,W)+H_d(V,W)$.
+For each slope $a=(b(w)-b(w'))/(w-w')$, $w\ne w'$, the polynomial
+$P_{S,d}(U,a,1)$ has at least two roots, obtained by moving $u$ in
+$B_w$. Thus both binary coefficients vanish at $(a,1)$. By
+Lemma~\ref{lem:slopes} there are $(p+3)/2$ or more such slopes,
+exceeding $d$. This contradicts $P_{S,d}\ne0$.
+
+Only the smooth elliptic quadric with a smooth conic at infinity
+remains. Its leading ternary form is nonsingular, so translation
+removes its linear part. Splitting a hyperbolic plane from the leading
+form and scaling the equation gives
+\begin{equation}\label{eq:model}
+           \Qd=\{(x,z,y):z^2-xy=\delta\},\qquad
+               \delta\in\F_p^\times\ \text{a nonsquare}.
+\end{equation}
+Smoothness excludes $\delta=0$, and a square $\delta$ would give
+lines in $x=0$. Since $x\ne0$, the coordinates $x,z$ show that
+$|\Qd|=p(p-1)$.
+
+\section{The elliptic quadric and its spectrum}\label{sec:elliptic}
+
+\subsection{Root pairs and a product in the quadratic extension}
+
+Let $S\subset\Qd$ have spectrum $A$ and size $N=kp$. Identify a
+frequency $(a,b,c)$ with $aU^2+bUV+cV^2$, paired with $(x,z,y)$
+in that order. Every nonzero difference in $A$ has two distinct
+rational linear factors. Indeed a square $\ell_u^2$, where
+$\ell_u=u_0U+u_1V$, gives the functional
+$xu_0^2+2zu_0u_1+yu_1^2$, which misses zero since its discriminant is
+$4\delta$. For a nonsquare discriminant $\Delta=b^2-4ac$, choose
+$\lambda^2=4\delta/\Delta$. The normal $(a,b,c)$ is tangent at
+$(\lambda c,-\lambda b/2,\lambda a)$. Its tangent plane contains just
+this point. Directly, in symmetric matrix coordinates
+$B=\left(\begin{smallmatrix}x&z\\z&y\end{smallmatrix}\right)$, a
+nonzero tangent increment $h$ preserving determinant would have
+$\det h=0$ and $\tr(\operatorname{adj}(B)h)=0$.
+Writing $h=r vv^{\mathsf T}$ contradicts the anisotropy of
+$\operatorname{adj}(B)$, whose determinant is $-\delta$. Both
+types of normals violate balance when $k\ge2$.
+
+Put $\mathcal P=\PP^1(\F_p)$, $L=p+1$, and fix representatives.
+Join $u,v$ in a simple graph $E$ if $[\ell_u\ell_v]\in D(A)$.
+Thus $|E|=|D(A)|$ and the corresponding projective roots are the
+images of $u,v$ under $(s:t)\mapsto(-t:s)$.
+
+The graph $G_+$ on all binary quadratics, joining pairs with nonzero
+square difference discriminant, has a much weaker clique bound from
+its eigenvalues alone. If $E_0=\binom{\mathcal P}{2}$, its valency is
+$D_0=(p-1)|E_0|$. Summing a nontrivial additive character over all
+nonzero multiples of the quadratics indexed by $E_0$ gives eigenvalue
+$p m_s-|E_0|$, where $m_s$ counts pairs orthogonal for the binary
+form $B_s(u,v)$ defined below. For rank one $m_s=p$ (one vertex is
+the kernel). For rank two, taking orthogonal complements is an
+involution with zero or two fixed points, giving
+$m_s=(p+1)/2$ or $(p-1)/2$. The largest nontrivial eigenvalue is thus
+$\lambda=p(p-1)/2$. Applying the least eigenvalue $-1-\lambda$ of
+the complement to the centered indicator of an independent set gives
+the Hoffman clique bound $p^3(1+\lambda)/(p^3-D_0+\lambda)$, of order
+$p^2$. The following identity imposes an additional condition on the
+edges that can occur in a spectrum.
+
+\begin{proposition}\label{prop:product}
+Set $\gamma=\gcd(k,p-1)$, $\rho=\gamma/(p-1)$, and
+$[u,v]=u_0v_1-u_1v_0$. There is a nowhere-zero labeling
+$F:\mathcal P\to\F_{p^2}^\times$ such that for each oriented edge
+\begin{equation}\label{eq:product}
+                  F(u)\overline{F(v)}=C[u,v]^k,\qquad
+                  \bar C=(-1)^k C .
+\end{equation}
+Any two vertices have at most $\gamma$ common neighbors. At $k=2$
+two distinct common neighbors give cross-ratio $-1$. For odd $k$
+the graph is bipartite. For subsets $U,V\subseteq\mathcal P$ its
+ordered edge count satisfies
+\begin{equation}\label{eq:edges}
+ e_E(U,V)\le\rho(|U||V|-|U\cap V|)
+                       +(1-\rho)\sqrt{p|U||V|}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Choose $\eta^2=\delta$, $\bar\eta=\eta^p=-\eta$. For
+$s=(x,z,y)$ put $L_s(u)=xu_0+(z-\eta)u_1$, nonzero for rational
+$u\ne0$. Multiplication gives
+\[
+ x^{-1}L_s(u)\overline{L_s(v)}=B_s(u,v)+\eta[u,v],\qquad
+ B_s(u,v)=xu_0v_0+z(u_0v_1+u_1v_0)+yu_1v_1 .
+\]
+The $u_1v_1$ coefficient uses $xy=z^2-\delta$. The values of
+$B_s(u,v)$ on $S$ occur $k$ times each on an edge. Since
+$\prod_{t\in\F_p}(t+d)=d^p-d$, multiplication over $s$ gives
+\eqref{eq:product} with $F(u)=\prod_{s\in S}L_s(u)$ and
+$C=(-2\eta)^k\prod_{s\in S}x_s$. Rescaling $u$ by a rational scalar
+$c$ multiplies $F(u)$ by $c^{kp}=c^k$.
+
+For a common neighbor $z$ the $k$th power of $[u,z]/[v,z]$ is
+$F(u)/F(v)$. Off $u,v$ this ratio ranges bijectively over
+$\F_p^\times$, proving the cap and the asserted harmonic cross-ratio
+for two neighbors at $k=2$. On each edge the values of
+$F(u)/\overline{F(u)}$ and $F(v)/\overline{F(v)}$ differ by a factor
+$(-1)^k$, giving the bipartition.
+
+Use multiplicative-character orthogonality in $\F_{p^2}^\times$ to
+count off-diagonal pairs satisfying \eqref{eq:product}. For each
+character $\chi_0$ the summand consists of unit row and column phases
+times $\theta([u,v])$, where $\theta=\chi_0^{-k}|_{\F_p^\times}$.
+Restriction is onto with equal fibers, so a fraction $\rho$ of the
+characters have trivial $\theta$. Their sums are bounded by
+$|U||V|-|U\cap V|$. Otherwise the matrix with zero diagonal and
+off-diagonal entries $\theta([u,v])$ has squared row norms $p$ and
+orthogonal rows, by the bracket-ratio bijection. Its operator norm is
+$\sqrt p$, giving the second term in \eqref{eq:edges} on averaging.
+\end{proof}
+
+In particular
+$|D(A)|\le (p+1)(\rho p+(1-\rho)\sqrt p)/2$.
+For each $a\in A$, let $n_u(a)$ be the size of the fiber of $a$ under
+evaluation of the quadratics at $(-u_1,u_0)$. Write $d_u=\deg_E(u)$.
+Every other quadratic agrees with $a$ at exactly two arguments, with
+infinity included. Each fiber lies in a plane and has at most $p$
+points (projection along $\ell_u^2$ there is injective). A collinear
+fiber has at most $k$. In a noncollinear fiber the directions are among
+$\ell_u\ell_v$ for neighbors $v$ of $u$, so Lemma~\ref{lem:slopes}
+gives $n_u(a)\le2d_u-1$. We obtain
+\begin{equation}\label{eq:agreements}
+  2(kp-1)=\sum_{u\in\mathcal P}(n_u(a)-1)
+                      \le\sum_u\max(k-1,2d_u-2).
+\end{equation}
+
+The divisor and parity of $k$ give the respective necessary conditions
+\begin{align}
+ k\nmid p-1\quad &\Longrightarrow\quad
+ (k+1)(p-1)\le2(1-\rho)(p+1)\sqrt p,\label{eq:nondiv}\\
+ k\text{ odd}\quad &\Longrightarrow\quad
+ 2(kp-1)\le \frac{9k(p+1)^2}{8(p-1)}+2(1-\rho)(p+1)\sqrt p .
+ \label{eq:oddquad}
+\end{align}
+Indeed set $B=\rho p$. Apply \eqref{eq:edges} with $U=\{u:d_u>B\}$
+and $V=\mathcal P$ to get $\sum(d_u-B)_+\le(1-\rho)L\sqrt p$,
+where $x_+=\max(0,x)$. Replacing $d_u$ by $B$ in \eqref{eq:agreements}
+costs at most twice this excess. For a nondivisor $\gamma\le k/2$ and
+$2B-2\le k-1$, giving \eqref{eq:nondiv}. For odd $k$ use thresholds
+$\rho l_{3-i}$ on the bipartition classes of sizes $l_i$, $i=1,2$.
+Equation~\eqref{eq:edges} bounds the sum of both positive excesses by
+$2(1-\rho)\sqrt{pl_1l_2}\le(1-\rho)L\sqrt p$. With $\theta=l_1/L$
+and $K=kL/(p-1)$, the threshold contribution in \eqref{eq:agreements}
+is at most $LK$ times
+\[
+ \theta\max(1,2(1-\theta))+(1-\theta)\max(1,2\theta)\le9/8 .
+\]
+For $\theta\le1/2$ the expression is $1+\theta-2\theta^2$, and
+symmetry gives the same maximum on the other half. This proves \eqref{eq:oddquad}. In both arithmetic cases
+$k=O(\sqrt p)$, since the coefficient of $k$ left after dividing
+\eqref{eq:oddquad} by $p$ tends to $7/8$.
+
+\subsection{Reflections and missing directions}
+
+The product estimate controls root pairs on the frequency side. For an
+even divisor of $p-1$ it still allows large average fiber size.
+To obtain a second restriction we estimate how many directions the
+spatial set itself can miss.
+
+\begin{proposition}\label{prop:reflection}
+If $|S|=kp$ on $\Qd$ and $k\ge2\sqrt p$, the number of directions
+outside $D(S)$ is at most $p+1+10p^3/k^2$. In particular a spectrum
+$A$ satisfies
+\begin{equation}\label{eq:reflectdegree}
+ |B_A|\le p+1+10p^3/k^2,\qquad d_A\ge p-5-20p^2/k^2 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Identify $s=(x,z,y)$ with
+$M_s=\left(\begin{smallmatrix}z&-x\\y&-z\end{smallmatrix}\right)$,
+so $M_s^2=q(s)I$ with $q(s)=z^2-xy$. Conjugation by
+$G=\PGL_2(\F_p)$ preserves $\Qd$. Its matrices have the same
+irreducible characteristic polynomial, hence are conjugate. Their
+centralizer in $\mathrm{GL}_2$ is multiplication by $\F_{p^2}^\times$,
+with surjective norm as determinant. Adjusting a conjugator by a
+centralizer element makes its determinant one, so $\mathrm{PSL}_2$
+also acts transitively on the affine level set.
+
+The nonidentity involutions $\mathcal I$ of $G$ are the nonsingular
+trace-zero directions by Cayley--Hamilton. The omitted conic
+$z^2=xy$ has $p+1$ projective points, so $|\mathcal I|=p^2$.
+For $i=[V]=[M_v]\in\mathcal I$, polarization gives
+$VB+BV=\tr(VB)I$ for trace-zero $B$. Thus
+\[
+ R_v(B)=-VBV^{-1}=B-\tr(VB)V/q(v).
+\]
+The fixed plane is $\tr(VB)=0$. At a missing direction, every point of
+$S\cap R_v(S)$ is fixed, since a nonfixed pair gives direction $v$.
+There are at most $2p$ such points on the quadric, by the affine
+plane polynomial bound applied to $q-\delta$, nonzero at the origin.
+
+Let $f(g)$ count the fixed points of $g$ on $\mathcal P$. The ordered
+involution factorizations satisfy
+\begin{equation}\label{eq:invpairs}
+  \#\{(i,j)\in\mathcal I^2:ij=g\}
+                  =p+1-f(g)+p^2\one_{g=1}.
+\end{equation}
+Indeed $j=ig$ and $i$ must invert $g$. For a split nonidentity
+semisimple element the eigenline interchangers $t\mapsto c/t$ give
+$p-1$ choices. For a nonsplit one they are $x\mapsto c\bar x$ on
+$\F_{p^2}$ up to rational scalars, giving $p+1$. In either case
+both factors are involutions. A factor preserving the eigenlines
+lies in the cyclic torus and can invert $g$ only if $g^2=1$. Then
+the only torus involution is $g$, giving the excluded factor $j=1$.
+For a unipotent $t\mapsto t+1$ the inverter is $t\mapsto -t+c$,
+giving $p$. For the identity take any $i=j$. This proves the formula
+in all cases.
+
+In a complex unitary representation $U$ put $M_0=\sum_{i\in\mathcal I}U_i$
+and let $P_G$ denote the orthogonal projection onto invariants.
+By \eqref{eq:invpairs},
+\[
+ M_0^2=p^2 I+(p+1)\sum_g U_g-\sum_g f(g)U_g,\qquad
+ \sum_g f(g)U_g=\sum_{u\in\mathcal P}|G_u|P_{G_u}\succeq0 .
+\]
+Here each stabilizer average is an orthogonal projection. On the
+invariant complement $M_0^2\le p^2I$, and on invariants
+$M_0=p^2 I$. Self-adjointness gives
+$\|p^{-2}M_0-P_G\|_{\rm op}\le1/p$.
+
+Use the permutation representation on functions on $\Qd$ in counting
+measure, and let $W$ be the mean-zero subspace. Each nonzero
+$G$-stable subspace of $W$ has dimension at least $p-1$. Indeed, if
+translations on $\mathcal P$ act trivially on it, so do their
+conjugates. Upper and lower elementary matrices generate
+$\mathrm{SL}_2$ by row reduction, and its transitivity forces such
+functions to be constant. Otherwise a nontrivial translation
+eigencharacter occurs, and the diagonal group conjugates it through
+all $p-1$ nontrivial characters.
+
+Identify $W\otimes\overline W$ with $\End(W)$ in Hilbert--Schmidt
+norm via $v\otimes\bar w\mapsto vw^*$. The invariant projection is
+\begin{equation}\label{eq:tensor}
+                P_G^\otimes(T)=|G|^{-1}\sum_{g\in G}U_gTU_g^* .
+\end{equation}
+It projects onto the full commutant. Its value at $jj^*$ is positive
+with trace $\|j\|^2$. If nonzero, its largest eigenvalue has a
+$G$-stable eigenspace of dimension at least $p-1$, so the eigenvalue is
+at most $\|j\|^2/(p-1)$. Pairing with $hh^*$ and applying the $1/p$
+operator bound in the tensor representation to the error gives
+\begin{equation}\label{eq:matrixco}
+ \E_{i\in\mathcal I}|\langle h,U_i j\rangle|^2
+           \le\left((p-1)^{-1}+p^{-1}\right)\|h\|^2\|j\|^2 .
+\end{equation}
+This uses $\|hh^*\|_{\rm HS}=\|h\|^2$ and permits arbitrary
+multiplicities in the representation.
+
+Take $h,j$ to be the centered indicators of $S,-S$. The coefficient
+at $i$ is $|S\cap R_v(S)|-N^2/|\Qd|$ and both squared norms are at
+most $N$. At a missing nonisotropic direction its absolute value is at
+least $k^2p/(p-1)-2p\ge k^2/2$. Multiplying \eqref{eq:matrixco} by
+$p^2$ and dividing by $k^4/4$ gives at most
+$4(1+p/(p-1))p^3/k^2\le10p^3/k^2$ such directions. Add the $p+1$
+isotropic directions. For a spectrum, $B_A$ lies in the complement of
+$D(S)$ by \eqref{eq:zeros}. Put $d=d_A$, $r=p-1-d$ and recall $Q=p^2+p+1$. Each line except at most $d$ factors contains at least
+$r+2$ unbalanced normals. Thus $(Q-d)(r+2)\le(p+1)|B_A|$.
+Using $(p+1)/(Q-d)\le2/p$ gives $r\le4+20p^2/k^2$, proving
+\eqref{eq:reflectdegree}.
+\end{proof}
+
+\subsection{Weighted interpolation on the plane sections}
+
+Suppose $k\ge20\sqrt p$. By \eqref{eq:nondiv}, $k$ divides $p-1$.
+Also $n_u(a)\le p$ and \eqref{eq:agreements} give
+$2(kp-1)\le(p+1)(p-1)$, hence $k\le(p-1)/2$.
+Below this endpoint the divisor condition gives $k\le(p-1)/3$.
+In this range $\sqrt p>60$, $k>1200$. Write
+$t=\lfloor(d_A-1)/2\rfloor$, $M_1=t+1\le p/2$. All products
+of two polynomials of degree at most $t$ sum to zero on $A$ by
+Lemma~\ref{lem:momentdegree}. Thus $V_t(A)$ is totally isotropic
+for the nondegenerate pointwise dot product and $H_A(t)\le N/2$.
+
+Fix a root vertex $u$. Include the empty fibers when writing $s_z$ for
+its $p$ fiber sizes, and put $b_u=\max_z s_z$, $e_u=(b_u-2k)_+$.
+Since $\rho p\le k+1$, the excess estimate after \eqref{eq:agreements}
+gives $\sum_u(d_u-k)_+\le L(\sqrt p+1)$. The collinear and
+noncollinear fiber bounds give $e_u\le2(d_u-k)_+$.
+Also $\sum_u n_u(a)=2(kp-1)+L\ge2kL$ for each $a$. Thus
+\[
+ \E_u e_u\le2(\sqrt p+1),\qquad
+ \E_u\sum_z s_z^2=\sum_{a\in A}\E_u n_u(a)\ge2kN .
+\]
+We use weights to retain the contribution of partially occupied
+planes. Set $c_z=\min(s_z,2k-1)$, $w_z=\min(1,s_z/(2k))$, so
+$\sum_z w_z\le p/2$. Then
+$2k w_zc_z\ge s_z^2-(2e_u+1)s_z$. For $s_z<2k$ the left side is
+$s_z^2$. For $s_z=2k+a$ use $e_u\ge a$ and
+$(2k+a)(2k-a-1)=2k(2k-1)-a(a+1)$. By averaging, at some vertex
+\begin{equation}\label{eq:weights}
+ \sum_z w_zc_z\ge N\left(1-\frac{4(\sqrt p+1)+1}{2k}\right).
+\end{equation}
+
+For any plane section $T_0$ with line cap $k$ put
+$c=\min(|T_0|,2k-1)$. For every integer $j\ge0$,
+\begin{equation}\label{eq:interpolate}
+                   H_{T_0}(j)\ge c-2(k-1-j)_+ .
+\end{equation}
+Select $c$ points and first take $j\le k-1$. If a line contains at
+least $j+1$ of them, its evaluation rank is $j+1$. Multiples of its
+equation give $\min(j,(c-k)_+)$ more independent evaluations off it,
+by products of affine separators of degree at most $j-1$ there.
+The resulting rank implies \eqref{eq:interpolate} since $c\le2k-1$.
+Otherwise any $\min(c,2j+1)$ of the points have independent
+evaluations. For a chosen point among them, group the others by lines
+through it. Pad to $2j$ positions with dummy singletons. Pair positions
+$i,i+j$ in the grouped list. Each real group has at most $j$ entries,
+so every real pair gives a line avoiding the chosen point. A lone real
+point can be covered by such a line as well. Their product separates the chosen point. The empty set and
+$j=0$ are immediate. At $j=k-1$ this proves rank at least $c$, and
+monotonicity gives all larger $j$.
+
+Choose the $M_1$ largest $c_z$ at the vertex of \eqref{eq:weights}.
+Their sum is at least $(2M_1/p)\sum_z w_zc_z$, since the scaled
+weights lie in $[0,1]$ with total at most $M_1$. Order these sections
+$T_0,\ldots,T_{M_1-1}$. Multiply degree-$t-i$ interpolants on the
+$i$th plane by the product of the preceding $i$ plane equations.
+The product vanishes on earlier sections and rescales evaluations by
+a nonzero constant on the current one. The resulting triangular blocks
+give $H_A(t)\ge\sum_i H_{T_i}(t-i)$. The total loss in
+\eqref{eq:interpolate} is at most $k(k-1)$. Using
+$2M_1\ge d_A$ and \eqref{eq:reflectdegree} gives
+\[
+ \frac{H_A(t)}{N}\ge
+ \left(1-\frac5p-\frac{20p}{k^2}\right)
+ \left(1-\frac{4(\sqrt p+1)+1}{2k}\right)-\frac{k-1}{p}.
+\]
+The factors exceed $0.948$ and $0.897$, respectively, using
+$p>3600$, $k\ge20\sqrt p$, $k>1200$. Thus the right side exceeds
+$0.948\cdot0.897-1/3>0.51>1/2$, contradicting isotropy throughout
+the residual range.
+
+\subsection{The half-density endpoint}
+
+Suppose $k=(p-1)/2$ and $p\ge173$. Now $k\ge2\sqrt p$ and
+$r=p-1-d_A\le4+80p^2/(p-1)^2<p/2$. The last comparison holds at
+$173$ and improves thereafter. For a fixed $a$, the agreement count
+gives $\sum_u(p-n_u(a))=p^2+1-2kp=p+1$. Summing over $a$ shows that
+at some root vertex $\sum_z s_z(p-s_z)\le N=p(p-1)/2$. Each interior
+occupancy $0<s_z<p$ costs at least $p-1$, so more than $r$ residues
+$s_z\bmod p$ vanish. By \eqref{eq:coeff} this profile is represented
+by a polynomial of degree at most $r$. It must vanish identically.
+Thus $A$ occupies $k$ parallel layers of size $p$ with full normal $v$.
+
+One layer is noncollinear by its line cap and determines at least
+$(p+3)/2$ directions. For each perpendicular projection in this layer,
+Lemma~\ref{lem:minor} gives a distinct pencil through $v$ containing
+at most $k-1$ directions of $S$. The direction $v$ is missing and
+the pencils are disjoint off $v$. Hence the number of missing directions
+of $S$ is at least
+\[
+  1+\frac{p+3}{2}(p-k+1)=1+\left(\frac{p+3}{2}\right)^2 .
+\]
+Proposition~\ref{prop:reflection} bounds it by
+$p+1+40p^3/(p-1)^2<42p$ for $p\ge173$, whereas $p^2/4>42p$ there.
+This excludes the endpoint. At primes $p\le167$,
+$(p-1)/2<20\sqrt p$ already. Together with
+Section~\ref{sec:classification} this proves Theorem~\ref{thm:quadric}.
+
+\subsection{Two small Laguerre graphs}
+
+The graph $G_+$ is the graph of two-point agreement in the classical
+Laguerre polynomial model, evaluating also at infinity. Adriaensen
+reports clique number $19$ both at $11$ and at $13$
+\cite[Table~2]{Adriaensen}. We give independent certificates of the
+bounds needed here. At $11$ the following coefficient triples form a
+$19$-clique in $G_+$.
+\[
+\begin{array}{ccccc}
+ (0,0,0)&(0,1,0)&(10,10,0)&(10,9,4)&(9,4,0)\\
+ (4,8,0)&(9,9,2)&(6,3,0)&(3,5,0)&(2,2,0)\\
+ (0,10,2)&(0,9,0)&(0,8,3)&(0,7,0)&(0,6,0)\\
+ (0,5,5)&(0,4,4)&(0,3,10)&(0,2,7)&
+\end{array}
+\]
+For all $\binom{19}{2}=171$ differences $(a,b,c)$,
+$b^2-4ac\in\{1,3,4,5,9\}\bmod11$. Thus $19>(3p-1)/2=16$ here.
+
+At $13$ translate and change binary variables, allowing a scalar
+multiple, to put two clique members at $0,UV$. Their common neighbors
+are exactly the $575$ triples $(x,y,z)$ with $y^2-4xz$ and
+$(y-1)^2-4xz$ both nonzero squares. Partition them into $27$ orbits
+under $(x,z)\mapsto(ax,a^{-1}z)$, interchange of $x,z$, and
+$y\mapsto1-y$. These permutations preserve adjacency and the unordered
+anchor pair. Process the orbits in order of first appearance in the
+lexicographic vertex list. Fix their first member in turn and seek a
+clique of size $23$ among its remaining neighbors, then remove its
+entire orbit. A putative $26$-clique has a third vertex in a first
+occupied orbit, and some anchor-preserving symmetry takes that vertex
+to its representative without entering an earlier orbit.
+
+For the last search, color the current candidates greedily into
+independent classes, taking the least available vertex each time.
+Process the vertices in reverse color order. A prefix using fewer
+colors than the required size is discarded. For each surviving
+vertex recurse on its candidate neighbors with the size decreased by
+one, then delete the vertex and continue. No branch attains the required
+size in any of the $27$ searches. This proves $\omega(G_+)<26$
+directly. Since an intermediate spectrum has size at least $26$,
+this and Section~\ref{sec:classification} exclude all affine quadrics
+at $13$ independently of Theorem~\ref{thm:fuglede}.
+
+\section{Smith filtrations and apolarity}\label{sec:smith}
+
+The entries of a Fourier matrix agree modulo $1-\zeta$. Their higher
+coefficients contain the evaluations of homogeneous polynomials on the
+two point sets. A lift through several powers of $1-\zeta$ allows
+cancellation between different polynomial degrees. Keeping the
+evaluation space before taking its dimension retains this information.
+In characteristic two, Ferguson and Iosevich
+\cite[Sections~4.1--4.2]{FergusonIosevich} used Smith-form data to
+constrain quadratic evaluations; in a different direction, Pullagurla
+\cite[Theorem~2]{PullagurlaTwo} applied Macaulay's growth theorem to
+catalecticants of the first nonzero moment form at size $p(p+1)/2$ when
+all moments through degree $p-3$ vanish. Here we establish a general
+lifting-kernel duality valid for every odd prime, every $2\le k<p$, and
+every ambient dimension without vanishing-moment hypotheses.
+
+\subsection{The cumulative inequality}
+
+Work in any dimension with the notation of Theorem~\ref{thm:smith}
+and put $m=e/2$.
+All vector spaces of point values below are over $\F_p$, except for
+the explicitly indicated $R$-lattices. Complex conjugation on the
+character entries induces the involution $\zeta\mapsto\zeta^{-1}$ on
+$R=\Z_p[\zeta]$. Its action on the residue field is trivial. The unit
+\[
+           p/\pi^e=\prod_{a=1}^{p-1}\frac{1-\zeta^a}{1-\zeta}
+                   \equiv(p-1)!\equiv-1\pmod\pi
+\]
+gives $N/\pi^e\equiv-k$. Since $H^*=NH^{-1}$ has the same invariant
+factors as $H$, its exponents are also the complements $e-j$ of those
+of $H$. Thus $0\le j\le e$, $h_j=h_{e-j}$, and
+\begin{equation}\label{eq:smithsym}
+ c_t+c_{e-1-t}=N\quad(0\le t<e),\qquad
+        c_{m-1}=(N-h_m)/2\le\lfloor N/2\rfloor .
+\end{equation}
+
+The map taking the degree-$r$ term of $I_r(X)$ has kernel $I_{r-1}(X)$.
+Thus $\operatorname{codim}_{P_r}J_r(X)=\Delta_r(X)$. The pairing $D_r$
+is perfect for $r<p$, so $\dim W_r(X)=\Delta_r(X)$, and similarly
+for $Y$. For $0\le t\le e-1$, the ring $R/(\pi^{t+1})$ has
+characteristic $p$. For $t>0$ the truncated logarithm
+$\tau=-\sum_{a=1}^t\pi^a/a$ has invertible linear term, so
+$1,\tau,\ldots,\tau^t$ form a basis over the residue field. The
+truncated exponential identity gives
+\[
+             H_{yx}=\sum_{r=0}^t (y(x))^r\tau^r/r!
+                         \pmod{\pi^{t+1}}.
+\]
+At $t=0$ this is the all-ones matrix. All denominators used here are
+units, and the change of variable is in the finite quotient.
+
+Let $v_0\in K_{t+1}^X$ and expand an admissible lift in this basis as
+$\sum_b v_b\tau^b$. Its Fourier image has zero coefficient at each
+grade $r\le t$. This coefficient is the evaluation on $Y$ of a
+polynomial of degree at most $r$, whose degree-$r$ part is
+$\sum_x v_0(x)(y(x))^r/r!$. Pairing the latter with a form in $W_r(Y)$
+proves $\sum_x v_0(x)f(x)=0$ for every $f\in W_r(Y)$. Thus
+\begin{equation}\label{eq:evalperp}
+        \ev_X\Big(\bigoplus_{r\le t}W_r(Y)\Big)
+                      \subseteq (K_{t+1}^X)^\perp .
+\end{equation}
+A Smith basis gives $\dim K_{t+1}^X=N-c_t$. Filter the kernel of
+evaluation on the displayed direct sum by total degree. Taking top
+terms injects its grade-$r$ quotient into $W_r(Y)\cap J_r(X)$.
+Subtracting these dimensions yields the lower bound by the sum of
+restricted ranks of $D_r$, since $J_r(X)=W_r(X)^\perp$. Each rank is
+at least $\max(0,\Delta_r(Y)-\dim J_r(X))$. This proves the cumulative
+inequality. In dimension three, dropping the positive parts gives
+$c_t\ge H_X(t)+H_Y(t)-\binom{t+3}{3}$. Subtract this from the
+dimensions of the two polynomial spaces and use \eqref{eq:smithsym}
+for $t\le m-1$. At $p=13$ the resulting lower bounds on
+$\dim I_t(X)+\dim I_t(Y)$ are $1,16,37$ for $k=3$, $t=3,4,5$, and $9,30$ for
+$k=4$, $t=4,5$.
+
+\subsection{Divided images and complementary grades}
+
+For an integral $w$ the condition $w\in\pi^{-t}H^*R^Y$ is equivalent
+to $Hw\in\pi^{e-t}R^Y$, by $HH^*=H^*H=NI$ and $N/\pi^e\in R^\times$.
+Consequently $C_t^X=K_{e-t}^X$. If $w=\pi^{-t}H^*u$ is integral,
+its Hermitian pairing with any admissible lift of $K_{t+1}^X$ belongs
+to $(\pi)$. On reduction this gives orthogonality for the ordinary dot
+product. Both $C_t^X$ and $(K_{t+1}^X)^\perp$ have dimension $c_t$
+by Smith symmetry. Thus for $0\le t\le e$,
+\[
+              C_t^X=K_{e-t}^X=(K_{t+1}^X)^\perp .
+\]
+For $t<e$, expand $H^*u$ in $\tau$ using $-y(x)$ in the exponent.
+When the coefficients below $t$ vanish as point evaluations, division
+by $\pi^t$ extracts the coefficient at $t$ up to
+$(\tau/\pi)^t\bmod\pi$. This coefficient evaluates a polynomial of
+degree at most $t$. Together with \eqref{eq:evalperp} this proves
+$\ev_X(\bigoplus_{r\le t}W_r(Y))\subseteq C_t^X\subseteq V_t(X)$,
+with $t=0$ obtained by reduction.
+
+For $0\le i\le e$ send $[v_0]$ to
+$[\red(\pi^{-i}Hv)]$, where $v$ lifts $v_0$ and $Hv\in\pi^i R^Y$.
+The divided image $w$ satisfies $H^*w=N\pi^{-i}v$, so reduces into
+$K_{e-i}^Y$. Changing the lift by $\pi u$ changes its image on
+reduction by an element of $C_{i-1}^Y=K_{e-i+1}^Y$ for $i>0$,
+and changes it by zero at $i=0$. An element of $K_{i+1}^X$ has a
+lift mapping to zero on reduction. The reverse map using $H^*$ composes
+in either order to multiplication by $N/\pi^e\equiv-k$. This proves
+the canonical cross-side isomorphisms on successive quotients
+\[
+ \begin{aligned}
+   K_i^X/K_{i+1}^X&\simeq K_{e-i}^Y/K_{e-i+1}^Y,\\
+   C_t^X/C_{t-1}^X&\simeq C_{e-t}^Y/C_{e-t-1}^Y .
+ \end{aligned}
+\]
+
+To reach the last group-algebra coefficient, work in
+$\F_p[T]/(T^p-1)$, whose basis is $1,T,\ldots,T^{p-1}$.
+Over the integral group ring $\Z[T]/(T^p-1)$, a generalized Hadamard
+matrix of order $N=kp$ satisfies the classical identity
+$MM^*=NI+k(\sum_{b=0}^{p-1}T^b)(\mathbf J-I)$ (see
+\cite{DeLauney,EganFlannery}); reducing modulo $p$ annihilates $NI$ and
+turns $\sum_{b=0}^{p-1}T^b$ into $(T-1)^{p-1}$. Conversely, because
+the $(y,y')$ entry of $MM^*$ records the histogram of $y-y'$ modulo $p$,
+the modular matrix identity in Theorem~\ref{thm:smith} forces every
+off-diagonal count to be congruent to $k$ modulo $p$. Since each count
+is nonnegative and the $p$ counts sum to $kp$ with $k<p$, each count
+equals $k$ exactly, which proves spectrality. This concludes
+Theorem~\ref{thm:smith}.
+
+\subsection{What numerical ranks can force}
+
+At fixed $k$ and large $p$, the first $t$ with $\binom{t+3}{3}\ge N$
+is asymptotic to $(6N)^{1/3}$ and lies below $m$. One member must
+then admit at least $\lceil N/4\rceil$ independent equations up to
+degree $t$. Such equations may share components or be multiples of
+earlier ones. The following construction shows the extent of the
+ambiguity even with all the numerical restricted ranks available.
+
+Put $s=\lfloor(N/4)^{1/3}\rfloor$ and take the first $N$ triples
+$(i,j,l)$ in lexicographic order with $i\ge0$, $0\le j,l<s$. This
+coordinatewise lower set $\Lambda$ and its first-two-coordinate
+interchange $\Lambda'$ both contain the $s$-cube, and their intersection
+is exactly that cube. For fixed $k$ and sufficiently large $p$ all
+coordinates are below $p$. Regard the indices as point sets over
+$\F_p$. For each index $\alpha$ use the polynomial
+$\prod_i\prod_{a=0}^{\alpha_i-1}(x_i-a)$. Outside the lower set this
+polynomial vanishes on it. Inside, its triangular evaluation matrix
+has diagonal $\alpha!\ne0$. Its top term is $x^\alpha$, so in each
+grade $J_r$ is the span of the monomials outside the lower set.
+In particular there is no equation of degree less than $s$, even after
+field extension.
+
+Every restricted apolar rank at $r<p$ is precisely the number of common
+indices of degree $r$. The intermediate evaluation dimension through
+$t$ counts the common indices through that degree as well. Indeed the
+change from monomials to falling factorials is triangular inside either
+lower set, and precisely the common indices survive on its partner.
+There are $s^3\le N/4$ common indices, supported in degrees at most
+$3(s-1)<m$ eventually. Assign these ranks to formal multiplicities
+$h_r$ below $m$, reflect them above $m$, and put $h_m=N-2s^3$.
+They satisfy all cumulative numerical inequalities and Smith
+symmetries. The point sets themselves have long grid lines and violate
+the spectral line cap.
+
+Here a curve means a \emph{pure one-dimensional} closed algebraic set
+over $\overline{\F}_p$, with degree the sum of the degrees of its
+irreducible components in projective closure. Intersecting the image
+of a generic plane projection with a general line, then pulling that
+line back to a plane, bounds the degree of the image closure by the
+degree $D$ of the curve.
+The pullback of a nonzero equation of the plane curve is a nonzero
+hypersurface equation of degree at most $D$. Hence neither lower set is
+contained in a curve of degree less than $s$. This proves that the
+numerical inequalities alone cannot force bounded-degree curve
+containment.
+
+\subsection{A four-dimensional test}
+
+For a nonsquare $\nu\in\F_p^\times$ the Ferguson--Sothanaphan spectral
+pair \cite{FergusonSothanaphan} has the following two branches on
+each side.
+\[
+\begin{aligned}
+ X_1(s)&=(s^2,s,s,0), &X_2(s)&=(\nu s^2,\nu s,s,1-\nu),\\
+ Y_1(t)&=(0,2t,0,t^2), &Y_2(t)&=(1,0,-2\nu t,\nu t^2).
+\end{aligned}
+\]
+Within each $Y$-branch a nonzero difference restricts to a nonconstant
+affine function on each $X$-branch. The row difference $Y_2(t)-Y_1(u)$
+restricts, respectively, to
+$(s-\nu t-u)^2-(\nu t+u)^2$ and
+$\nu(s-t-u)^2-(\nu t+u)^2$. Together these assume each field value
+twice, proving spectrality. Both sets span affinely in four dimensions
+by comparing the coefficients of $1,s,s^2$ or $1,t,t^2$ on the branches.
+
+For $1\le2r\le p-1$, restrictions through degree $r$ have degree at
+most $2r$ on both branches. Only the $r$th power of the first
+coordinate contributes the top pair, in ratio $\nu^r$. Each branch
+supports all powers through $2r-2$ in degree $r-1$ using the first and
+third coordinates. Multiplying by its affine indicator from coordinate
+four separates these powers in degree $r$. At degree $2r-1$ the first
+coordinate to power $r-1$ times either the second or third supplies two
+independent pairs. Univariate interpolation now gives $H_X(r)=4r+1$,
+also valid at $r=0$.
+
+At $p=7$, $\nu=3$, for $s=1,\ldots,6$ take the lower triangular
+$s$-by-$s$ block matrix whose $(i,j)$ block for $i\ge j$ is
+$\big(y(x)^{i-j}/(i-j)!\big)_{y,x}$, with zeroth powers equal to one.
+This is multiplication by $H$ in the $\tau$ basis modulo $\pi^s$.
+Its nullities over $\F_7$ are $13,22,30,36,41,42$ by row reduction.
+They equal $\sum_a\min(a,s)h_a$, so successive differences, with
+$\sum h_a=14$, give
+\[
+          (h_0,\ldots,h_6)=(1,4,1,2,1,4,1),\qquad
+                \dim C_2^X=6<9=H_X(2).
+\]
+This strict inclusion occurs for an actual spectral matrix.
+
+\section{Computational reproducibility}\label{sec:repro}
+
+All finite searches above are over explicitly specified integer or
+prime-field data. The following five standalone source files accompany
+the paper; each self-verifies its target outputs and exits with status
+zero only upon complete agreement. In the grid calculation the ordered
+counts always refer to pairs of affine subset representatives, with every
+labeled graph and complement bijection retained.
+\begin{center}\small
+\begin{tabular}{@{}p{.405\linewidth}p{.535\linewidth}@{}}
+\toprule
+Source & Scope of calculation\\
+\midrule
+\file{verify_f13_complete.py} &
+Pure standard-library Python~3.8+ script with ten groups of checks. The
+first seven cover the multipliers at $13$, including $105$ six-subset
+grid pairs, $39{,}600$ quartic cases, the $202$ ordered moment matches
+and all $41$ lift ranks, exact planar orbit lists, and the $823{,}543$
+initial profiles, exact per-grade branch counts, and $104$ histograms at
+size $26$.\\[3pt]
+\file{verify_allprime_k4_profiles.c} &
+All $20$ minima at $19,23,29,31$, in a falling-factorial basis.
+For a shift by $-c$ it minimizes
+$\sum_x[g(x)]_p+p(\#\{x:[g(x)]_p<c\}-c)$.\\[3pt]
+\file{verify_allprime_k4_profiles.js} &
+Computes and verifies the $20$ minima from monomial coefficients
+and the positive-shift recurrence in Section~\ref{sec:degree}.\\[3pt]
+\file{verify_f13_quotient_grid.c} &
+The ten mixed moments and five further moments for $h=3,4,5,6$ over
+unordered representative pairs ($65{,}999{,}118$ nominal unordered input
+records before the $h=3$ meet-in-the-middle split), reconstructing
+off-diagonal ordered counts by transposition ($202$ at the first
+threshold, zero at the second).\\[3pt]
+\file{verify_f13_quotient_grid.js} &
+All $113{,}916{,}545$ input records over ordered representative
+pairs. Matching on five moments followed by full tests gives
+$202$ matches, $41$ after the plane cap, all of nullity one.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The eighth Python group checks the $171$ discriminants at $11$ and the
+$27$ anchored orbits among $575$ common neighbors at $13$. The ninth
+checks the involution count at $p=3,5,7$, the numerical inequalities
+for quadrics and moment degrees, the first seven of the twenty residue
+minima (at $19,23$), and the $14$-point Smith calculation at $7$.
+The tenth scans the Python AST for \texttt{assert} statements,
+floating-point literals, and direct \texttt{float()} calls (finding none;
+all numerical computations use exact integer and \texttt{Fraction}
+arithmetic). The C grid computation verifies the moment counts, while
+Python and JavaScript independently verify the height equations
+\eqref{eq:shear}. The SHA-256 digests of the five accompanying source
+files are:
+\begin{center}\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+File & SHA-256\\
+\midrule
+\file{verify_f13_complete.py} & \texttt{2dd2a28392256fdbd2bae9d9d2ae92fcf26944be4315590041ef15f88a2e2d85}\\
+\file{verify_allprime_k4_profiles.c} & \texttt{6fb9b9325bfec40cbb3a34d272c4af41efb58312a964d0cdc98a357d6c3326bc}\\
+\file{verify_allprime_k4_profiles.js} & \texttt{d4596bbfd3826e98e1a984dd98e3fe004e56800f515b3c0cb9564d6cd50c54f3}\\
+\file{verify_f13_quotient_grid.c} & \texttt{94ed637799c140f22fb576834f7775c6bd81449c8ed103454f478f51d32bf232}\\
+\file{verify_f13_quotient_grid.js} & \texttt{28459df67f313f29eb14f2c139938d1bfa06641e0b8d7a0af337c1a0f121cb58}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Author contributions and use of AI}
+
+Qian Peng and Peiwei Wu conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begingroup\small
+\begin{thebibliography}{99}
+
+\bibitem{Adriaensen}
+S. Adriaensen,
+\href{https://doi.org/10.1016/j.laa.2022.02.013}{Erd\H{o}s--Ko--Rado
+theorems for ovoidal circle geometries and polynomials over finite
+fields}, \emph{Linear Algebra Appl.} \textbf{643} (2022), 1--38.
+\href{https://arxiv.org/abs/2105.05815}{arXiv:2105.05815}.
+
+\bibitem{ASW}
+S. Adriaensen, T. Sz\H{o}nyi, and Z. Weiner,
+\href{https://doi.org/10.1007/s10623-025-01777-8}{Multisets with few
+special directions and small weight codewords in Desarguesian planes},
+\emph{Des. Codes Cryptogr.} \textbf{94} (2026), no.~2.
+\href{https://arxiv.org/abs/2411.19201}{arXiv:2411.19201}.
+
+\bibitem{Aten}
+C. Aten, B. Ayachi, E. Bau, D. FitzPatrick, A. Iosevich, H. Liu,
+A. Lott, I. MacKinnon, S. Maimon, S. Nan, J. Pakianathan, G. Petridis,
+C. Rojas Mena, A. Sheikh, T. Tribone, J. Weill, and C. Yu,
+\href{https://doi.org/10.1016/j.jfa.2016.10.018}{Tiling sets and spectral sets
+over finite fields}, \emph{J. Funct. Anal.} \textbf{273} (2017),
+no.~8, 2547--2577.
+
+\bibitem{Birklbauer}
+P. Birklbauer,
+\href{https://doi.org/10.1080/10586458.2019.1636427}{The Fuglede
+conjecture holds in $\Z_5^3$}, \emph{Exp. Math.} \textbf{31} (2022),
+no.~2, 456--460.
+
+\bibitem{Blokhuis}
+A. Blokhuis, \href{https://doi.org/10.1007/BF01305953}{On the size of
+a blocking set in $\mathrm{PG}(2,p)$}, \emph{Combinatorica}
+\textbf{14} (1994), no.~1, 111--114.
+
+\bibitem{DeLauney}
+W. de Launey,
+\href{https://doi.org/10.1016/0378-3758(84)90062-4}{On the non-existence
+of generalised Hadamard matrices}, \emph{J. Statist. Plann. Inference}
+\textbf{10} (1984), no.~3, 385--396.
+
+\bibitem{EganFlannery}
+R. Egan and D. L. Flannery,
+\href{https://doi.org/10.1016/j.disc.2016.09.014}{Automorphisms of
+generalized Sylvester Hadamard matrices}, \emph{Discrete Math.}
+\textbf{340} (2017), no.~3, 516--523.
+
+\bibitem{Fallon}
+T. Fallon, A. Mayeli, and D. Villano,
+\href{https://doi.org/10.1090/proc/14750}{The Fuglede conjecture holds
+in $\F_p^3$ for $p=5,7$}, \emph{Proc. Amer. Math. Soc.},
+posted online (2019),
+\href{https://arxiv.org/abs/1902.02936}{arXiv:1902.02936}.
+
+\bibitem{FergusonIosevich}
+S. J. Ferguson and J. Iosevich,
+\href{https://arxiv.org/abs/2610.30712}{Fuglede's conjecture holds in
+$\F_p^d$ for $p=2,\,d=8$ and $p=11,\,d=3$}, preprint,
+arXiv:2610.30712 (2026).
+
+\bibitem{FergusonSothanaphan}
+S. J. Ferguson and N. Sothanaphan,
+\href{https://doi.org/10.1016/j.disc.2019.04.026}{Fuglede's conjecture
+fails in 4 dimensions over odd prime fields}, \emph{Discrete Math.}
+\textbf{343} (2020), no.~1, Paper No.~111507.
+\href{https://arxiv.org/abs/1901.08734}{arXiv:1901.08734}.
+
+\bibitem{Fuglede}
+B. Fuglede,
+\href{https://doi.org/10.1016/0022-1236(74)90072-X}{Commuting
+self-adjoint partial differential operators and a group theoretic
+problem}, \emph{J. Funct. Anal.} \textbf{16} (1974), no.~1, 101--121.
+
+\bibitem{Ghidelli}
+L. Ghidelli,
+\href{https://doi.org/10.1016/j.disc.2020.111811}{On rich and poor
+directions determined by a subset of a finite plane}, \emph{Discrete
+Math.} \textbf{343} (2020), no.~5, Paper No.~111811.
+\href{https://arxiv.org/abs/1903.03881}{arXiv:1903.03881}.
+
+\bibitem{IMP}
+A. Iosevich, A. Mayeli, and J. Pakianathan,
+\href{https://doi.org/10.2140/apde.2017.10.757}{The Fuglede conjecture
+holds in $\Z_p\times\Z_p$}, \emph{Anal. PDE} \textbf{10} (2017),
+no.~4, 757--764.
+
+\bibitem{Weak}
+G. Kiss, D. Matolcsi, M. Matolcsi, and G. Somlai,
+\href{https://doi.org/10.1007/s43670-023-00073-7}{Tiling and weak tiling in
+$(\Z_p)^d$}, \emph{Sampl. Theory Signal Process. Data Anal.} \textbf{22}
+(2024), no.~1, Paper No.~1.
+
+\bibitem{KissSomlai}
+G. Kiss and G. Somlai,
+\href{https://doi.org/10.1007/s10623-024-01404-y}{Special directions
+on the finite affine plane}, \emph{Des. Codes Cryptogr.} \textbf{92}
+(2024), no.~9, 2587--2597.
+
+\bibitem{Malikiosis}
+R. D. Malikiosis,
+\href{https://doi.org/10.1007/s43670-023-00078-2}{A linear programming
+approach to Fuglede's conjecture in $\Z_p^3$},
+\emph{Sampl. Theory Signal Process. Data Anal.} \textbf{22} (2024),
+no.~1, Paper No.~3.
+
+\bibitem{Pullagurla}
+A. R. Pullagurla, \href{https://doi.org/10.5281/zenodo.24829811}{No spectral
+subset of $\F_p^3$ has $(p-r)p$ elements when $r\ge1$ and $2r^3\le p^2$
+($p\ge7$)}, Zenodo preprint (December 2026),
+\href{https://doi.org/10.5281/zenodo.24829811}{doi:10.5281/zenodo.24829811}.
+
+\bibitem{PullagurlaTwo}
+A. R. Pullagurla, \href{https://doi.org/10.5281/zenodo.24889245}{No spectral
+subset of $\F_{13}^3$ has 91 elements, with Macaulay--apolarity compression
+for $\F_p^3$ and structural restrictions at sizes 39 and 78},
+Zenodo preprint (December 2026),
+\href{https://doi.org/10.5281/zenodo.24889245}{doi:10.5281/zenodo.24889245}.
+
+\bibitem{Szonyi1996}
+T. Sz\H{o}nyi,
+\href{https://doi.org/10.1006/jcta.1996.0042}{On the number of directions
+determined by a set of points in an affine Galois plane},
+\emph{J. Combin. Theory Ser. A} \textbf{74} (1996), no.~1, 141--146.
+
+\bibitem{Szonyi1999}
+T. Sz\H{o}nyi,
+\href{https://doi.org/10.1016/S0012-365X(99)00097-7}{Around R\'edei's
+theorem}, \emph{Discrete Math.} \textbf{208--209} (1999), 557--575.
+
+\bibitem{Tao}
+T. Tao, \href{https://doi.org/10.4310/MRL.2004.v11.n2.a8}{Fuglede's
+conjecture is false in 5 and higher dimensions}, \emph{Math. Res.
+Lett.} \textbf{11} (2004), no.~2--3, 251--258.
+
+\bibitem{TaoMinor}
+T. Tao,
+\href{https://doi.org/10.4310/MRL.2005.v12.n1.a11}{An uncertainty
+principle for cyclic groups of prime order}, \emph{Math. Res. Lett.}
+\textbf{12} (2005), no.~1, 121--127.
+\href{https://arxiv.org/abs/math/0308286}{arXiv:math/0308286}.
+
+\bibitem{Wang}
+Q. Wang,
+\href{https://arxiv.org/abs/2609.20495}{Four special directions over
+prime fields: structure and complete classification}, preprint,
+arXiv:2609.20495 (2026).
+
+\bibitem{WuPeng}
+P. Wu and Q. Peng,
+\href{https://doi.org/10.5281/zenodo.25077513}{Cardinality gaps,
+sublinear moment degrees, and directions for spectral sets in $\F_p^3$},
+Zenodo preprint (December 2026),
+\href{https://doi.org/10.5281/zenodo.25077513}{doi:10.5281/zenodo.25077513}.
+
+\end{thebibliography}
+\endgroup
+\end{document}

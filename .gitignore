@@ -1,0 +1,12 @@
+*.aux
+*.log
+*.out
+*.toc
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+__pycache__/
+*.pyc
+.DS_Store
+verify_allprime_k4_profiles
+verify_f13_quotient_grid

@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Please cite this preprint when using this work."
+title: "Fuglede's conjecture in 𝔽₁₃³, square-root bounds on affine quadrics, and moment degrees over prime fields"
+authors:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+doi: "10.5281/zenodo.25087464"
+version: "1.0.0"
+date-released: "2026-12-11"
+repository-code: "https://github.com/zxcipo753/fuglede-conjecture-in-f13-cubed-and-quadric-bounds"
+license: CC-BY-4.0
+preferred-citation:
+  type: unpublished
+  title: "Fuglede's conjecture in 𝔽₁₃³, square-root bounds on affine quadrics, and moment degrees over prime fields"
+  authors:
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+  year: 2026
+  doi: "10.5281/zenodo.25087464"
+  publisher:
+    name: Zenodo
